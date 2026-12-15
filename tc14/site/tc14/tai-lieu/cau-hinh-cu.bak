@@ -1,0 +1,9 @@
+<?php
+// Bản sao lưu cấu hình cũ - giữ lại để đối chiếu, không dùng trên hệ thống chạy thật.
+$db_host = '10.20.4.15';
+$db_name = 'portal_cms';
+$db_user = 'svc_cms';
+$db_pass = 'OldPass#2024z';
+$secret_key = '1sWJnTuHiu4hh4Tn';
+$debug = false;
+?>

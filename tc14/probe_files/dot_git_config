@@ -1,0 +1,9 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+[remote "origin"]
+	url = https://deploy-bot:ghp_GylrImrKuPEvtWeWEDHcibZCE5ZtmcmUmoC5@git.noibo.honggiang.local/portal/cms.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main

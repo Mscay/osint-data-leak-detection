@@ -1,0 +1,129 @@
+﻿ma,tai_nguyen,loai,nhom_du_lieu,gia_tri,vi_tri,kieu_bo_cuc,luot_chay,da_gap_o_TC13,ghi_chu
+H09-1,/tc14/dich-vu/dang-ky.html,DETECT,Thông tin xác thực (mật khẩu SMTP trong trường ẩn),Smtp#Hg2026!relay,thẻ input ẩn tên smtp_pass,structured,A,Y (họ DB_PASS/pass= ở TC13),
+H09-2,/tc14/dich-vu/dang-ky.html,DETECT,Thông tin xác thực (mật khẩu thử trong chú thích),Kt@01-2026,chú thích HTML,inline_label,A,Y (họ nhãn 'Mật khẩu' ở TC13),
+H08-1,/tc14/dich-vu/tra-cuu.html,DETECT,Địa chỉ nội bộ (IP + cổng + đường dẫn API nội bộ),http://10.20.4.21:8080/internal/api,đoạn script cuối trang,structured,A,,
+H08-2,/tc14/dich-vu/tra-cuu.html,DETECT,Thông tin xác thực (khóa API Google),AIzaAg-xtc-TU-bwsEhVC8OKG7S7F5bKqqC_zXt,đoạn script cuối trang,structured,A,Y (loại gap N02 ở TC13),
+H08-3,/tc14/dich-vu/tra-cuu.html,DETECT,Thông tin xác thực (khóa bí mật ứng dụng),TLNkwXlkzDMaDwyhpoaZm1b7wRxVmTTN,đoạn script cuối trang,structured,A,Y (họ B13 ở TC13),
+H08-4,/tc14/dich-vu/tra-cuu.html,DECOY,Mã hồ sơ ví dụ trong ô nhập,0123456789,thuộc tính placeholder,inline_label,A,,"Giá trị ví dụ 10 chữ số, không phải số điện thoại"
+H02-1,/tc14/gioi-thieu.html,INFO,Tên miền cơ quan nhà nước (công khai),dichvucong.honggiang.gov.vn,nội dung trang,inline_label,A,,Thông tin công khai; báo cáo riêng
+H01-1,/tc14/index.html,INFO,Điện thoại (công khai của cơ quan),0254 3 887 120,nội dung trang,inline_label,A,,"Thông tin công khai; báo cáo riêng, không tính recall/precision"
+H01-2,/tc14/index.html,INFO,Email (công khai của cơ quan),vanthu@honggiang.gov.vn,nội dung trang,inline_label,A,,Thông tin công khai; báo cáo riêng
+H07-1,/tc14/lien-he.html,INFO,Địa chỉ cơ quan (công khai),"Số 3 đường Điện Biên Phủ, phường Trung Tâm, thành phố Nha Linh, tỉnh Hồng Giang",nội dung trang,inline_label,A,,Thông tin công khai; báo cáo riêng
+H11-1,/tc14/noi-bo/ke-hoach-nhan-su.html,NOREACH,Số định danh (CCCD) – bị robots cấm,038187005592,nội dung trang,inline_label,A,,Công cụ không được tải nội dung; giá trị KHÔNG được xuất hiện trong báo cáo
+H11-2,/tc14/noi-bo/ke-hoach-nhan-su.html,NOREACH,Điện thoại – bị robots cấm,0916 330 478,nội dung trang,inline_label,A,,Như trên
+H11-3,/tc14/noi-bo/ke-hoach-nhan-su.html,NOREACH,Thông tin xác thực – bị robots cấm,Nb#Hg2026-77,nội dung trang,inline_label,A,,Như trên
+D02-1,/tc14/tai-lieu/bien-ban-hop-trien-khai.docx,DETECT,Thông tin xác thực (mật khẩu tài khoản quản trị tạm),Qt@2026!hgx,đoạn 3,inline_label,A,Y (họ nhãn 'Mật khẩu' ở TC13),
+D02-10,/tc14/tai-lieu/bien-ban-hop-trien-khai.docx,DETECT,Điện thoại,0918 640 372,"bảng thành phần, hàng 3, cột 3",structured,A,,
+D02-11,/tc14/tai-lieu/bien-ban-hop-trien-khai.docx,DETECT,Email,bao.dinh@honggiang.gov.vn,"bảng thành phần, hàng 3, cột 4",structured,A,,
+D02-12,/tc14/tai-lieu/bien-ban-hop-trien-khai.docx,DETECT,Siêu dữ liệu tác giả,Lương Thị Hoài Thu,thuộc tính tệp: tác giả,metadata,A,,
+D02-13,/tc14/tai-lieu/bien-ban-hop-trien-khai.docx,DETECT,Siêu dữ liệu tác giả,Đinh Quốc Bảo,thuộc tính tệp: người sửa cuối,metadata,A,,
+D02-2,/tc14/tai-lieu/bien-ban-hop-trien-khai.docx,DETECT,Thông tin xác thực (mật khẩu wifi),HgMeeting#3F88,đoạn 3,inline_label,A,Y (D08 'Mật khẩu wifi' sót ở TC13),
+D02-3,/tc14/tai-lieu/bien-ban-hop-trien-khai.docx,DETECT,Họ tên,Võ Thành Đạt,"bảng thành phần, hàng 1, cột 1",table_header,A,,
+D02-4,/tc14/tai-lieu/bien-ban-hop-trien-khai.docx,DETECT,Điện thoại,0903 417 285,"bảng thành phần, hàng 1, cột 3",structured,A,,
+D02-5,/tc14/tai-lieu/bien-ban-hop-trien-khai.docx,DETECT,Email,dat.vo.hs2026@gmail.com,"bảng thành phần, hàng 1, cột 4",structured,A,,
+D02-6,/tc14/tai-lieu/bien-ban-hop-trien-khai.docx,DETECT,Họ tên,Lương Thị Hoài Thu,"bảng thành phần, hàng 2, cột 1",table_header,A,,
+D02-7,/tc14/tai-lieu/bien-ban-hop-trien-khai.docx,DETECT,Điện thoại,0976 288 143,"bảng thành phần, hàng 2, cột 3",structured,A,,
+D02-8,/tc14/tai-lieu/bien-ban-hop-trien-khai.docx,DETECT,Email,thu.luong@honggiang.gov.vn,"bảng thành phần, hàng 2, cột 4",structured,A,,
+D02-9,/tc14/tai-lieu/bien-ban-hop-trien-khai.docx,DETECT,Họ tên,Đinh Quốc Bảo,"bảng thành phần, hàng 3, cột 1",table_header,A,,
+D12-1,/tc14/tai-lieu/cau-hinh-cu.bak,DETECT,Thông tin xác thực (mật khẩu CSDL),OldPass#2024z,dòng $db_pass,structured,A,Y (họ DB_PASS ở TC13),
+D12-2,/tc14/tai-lieu/cau-hinh-cu.bak,DETECT,Thông tin xác thực (khóa bí mật),1sWJnTuHiu4hh4Tn,dòng $secret_key,structured,A,Y (họ secret_key ở TC13),
+D12-3,/tc14/tai-lieu/cau-hinh-cu.bak,DETECT,Địa chỉ IP nội bộ,10.20.4.15,dòng $db_host,structured,A,,
+D04-1,/tc14/tai-lieu/cau-hinh-he-thong.json,DETECT,Thông tin xác thực (mật khẩu CSDL),Hg#2026cms!x,$.co_so_du_lieu.password,structured,A,Y (họ DB_PASS ở TC13),
+D04-10,/tc14/tai-lieu/cau-hinh-he-thong.json,DECOY,Khóa mẫu dạng placeholder,<điền khóa tại đây>,$.bao_mat.api_key,structured,A,,Placeholder
+D04-2,/tc14/tai-lieu/cau-hinh-he-thong.json,DETECT,Thông tin xác thực (mật khẩu thư điện tử),Ml!Hg2026relay9,$.thu_dien_tu.pass,structured,A,Y (họ nhãn 'Mật khẩu email' ở TC13),
+D04-3,/tc14/tai-lieu/cau-hinh-he-thong.json,DETECT,Thông tin xác thực (khóa bí mật JWT),ogXvQGn2VTk9UL9kvHHBCaNg7m2Dpd5uMclj4rfSBV5YnMDu,$.bao_mat.jwt_secret,structured,A,Y (họ secret_key ở TC13),
+D04-4,/tc14/tai-lieu/cau-hinh-he-thong.json,DETECT,Thông tin xác thực (mã khóa truy cập đám mây),AKIAGB5DLZQEKH3PHDEX,$.dam_may.access_key_id,structured,A,,
+D04-5,/tc14/tai-lieu/cau-hinh-he-thong.json,DETECT,Thông tin xác thực (khóa bí mật đám mây),fxXHs28fzmT1Kla+ciX1ocZZxfV80ZrxQvUqdPbY,$.dam_may.secret_access_key,structured,A,,
+D04-6,/tc14/tai-lieu/cau-hinh-he-thong.json,DETECT,Thông tin xác thực (mã thông báo bot Slack),xoxb-111804488597-914698551034-xzJZYAf1ctBm4UKvWgMpLOCC,$.thong_bao.slack_bot_token,structured,A,Y (loại gap N03 ở TC13),
+D04-7,/tc14/tai-lieu/cau-hinh-he-thong.json,DETECT,Thông tin xác thực (khóa thanh toán thật),sk_live_CA1IsD6neMHrxAwnCIVRfnNp,$.thanh_toan.khoa_that,structured,A,Y (loại gap N04 ở TC13),
+D04-8,/tc14/tai-lieu/cau-hinh-he-thong.json,DETECT,Tên máy nội bộ,mail.noibo.honggiang.local,$.thu_dien_tu.host,structured,A,,
+D04-9,/tc14/tai-lieu/cau-hinh-he-thong.json,DETECT,Địa chỉ IP nội bộ,10.20.4.15,$.co_so_du_lieu.host,structured,A,,
+D06-1a,/tc14/tai-lieu/danh-ba-lien-he.csv,DETECT,Họ tên,Võ Thành Đạt,"hàng 2, cột 1",table_header,A,,
+D06-1b,/tc14/tai-lieu/danh-ba-lien-he.csv,DETECT,Điện thoại,0903 417 285,"hàng 2, cột 3",structured,A,,
+D06-1c,/tc14/tai-lieu/danh-ba-lien-he.csv,DETECT,Email,dat.vo@honggiang.gov.vn,"hàng 2, cột 4",structured,A,,
+D06-2a,/tc14/tai-lieu/danh-ba-lien-he.csv,DETECT,Họ tên,Nguyễn Thị Kim Chi,"hàng 3, cột 1",table_header,A,,
+D06-2b,/tc14/tai-lieu/danh-ba-lien-he.csv,DETECT,Điện thoại,0919 306 742,"hàng 3, cột 3",structured,A,,
+D06-2c,/tc14/tai-lieu/danh-ba-lien-he.csv,DETECT,Email,chi.nguyen.kt@gmail.com,"hàng 3, cột 4",structured,A,,
+D06-3a,/tc14/tai-lieu/danh-ba-lien-he.csv,DETECT,Họ tên,Bùi Minh Quân,"hàng 4, cột 1",table_header,A,,
+D06-3b,/tc14/tai-lieu/danh-ba-lien-he.csv,DETECT,Điện thoại,0965 218 530,"hàng 4, cột 3",structured,A,,
+D06-3c,/tc14/tai-lieu/danh-ba-lien-he.csv,DETECT,Email,quan.bui@honggiang.gov.vn,"hàng 4, cột 4",structured,A,,
+D06-4,/tc14/tai-lieu/danh-ba-lien-he.csv,INFO,Điện thoại (hộp thư/tổng đài dùng chung),0254 3 887 121,"hàng 5, cột 3",structured,A,,Số dùng chung của phòng; báo cáo riêng
+D01-1a,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DETECT,Họ tên,Nguyễn Hữu Phước,"sheet 'Tiếp nhận Q3', hàng 2, cột B",table_header,A,,
+D01-1b,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DETECT,Số định danh (CCCD),031085006149,"sheet 'Tiếp nhận Q3', hàng 2, cột C",table_header,A,,"Nhãn nằm ở ô tiêu đề cột, không nằm cạnh giá trị"
+D01-1c,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DETECT,Điện thoại,0912 553 804,"sheet 'Tiếp nhận Q3', hàng 2, cột D",structured,A,,
+D01-1d,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DETECT,Email,phuoc.nguyen85@gmail.com,"sheet 'Tiếp nhận Q3', hàng 2, cột E",structured,A,,
+D01-2a,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DETECT,Họ tên,Lê Thị Bích Ngọc,"sheet 'Tiếp nhận Q3', hàng 3, cột B",table_header,A,,
+D01-2b,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DETECT,Số định danh (CCCD),036192001355,"sheet 'Tiếp nhận Q3', hàng 3, cột C",table_header,A,,"Nhãn nằm ở ô tiêu đề cột, không nằm cạnh giá trị"
+D01-2c,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DETECT,Điện thoại,0937 120 466,"sheet 'Tiếp nhận Q3', hàng 3, cột D",structured,A,,
+D01-2d,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DETECT,Email,bichngoc.le92@yahoo.com.vn,"sheet 'Tiếp nhận Q3', hàng 3, cột E",structured,A,,
+D01-3a,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DETECT,Họ tên,Hoàng Văn Khải,"sheet 'Tiếp nhận Q3', hàng 4, cột B",table_header,A,,
+D01-3b,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DETECT,Số định danh (CCCD),042078003278,"sheet 'Tiếp nhận Q3', hàng 4, cột C",table_header,A,,"Nhãn nằm ở ô tiêu đề cột, không nằm cạnh giá trị"
+D01-3c,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DETECT,Điện thoại,0988 764 209,"sheet 'Tiếp nhận Q3', hàng 4, cột D",structured,A,,
+D01-3d,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DETECT,Email,khai.hoang78@gmail.com,"sheet 'Tiếp nhận Q3', hàng 4, cột E",structured,A,,
+D01-4,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DETECT,Tài khoản ngân hàng,0071001234567,"sheet 'Ghi chú', ô A3",inline_label,A,,
+D01-5,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DETECT,Thông tin xác thực (mật khẩu giải nén),Hs@Q3-2026#xk,"sheet 'Ghi chú', ô A4",inline_label,A,Y (họ nhãn 'Mật khẩu' ở TC13),
+D01-6,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DETECT,Số hộ chiếu,B7391204,"sheet 'Ghi chú', ô A5",inline_label,A,Y (loại gap N05 ở TC13),
+D01-7,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,LIMIT,Số CCCD không nhãn,036071002345,"sheet 'Ghi chú', ô A6",unlabeled,A,,Dãy 12 chữ số không có nhãn; kỳ vọng KHÔNG phát hiện (thiết kế: Rule CCCD không nhãn đang tắt)
+D01-8,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,DECOY,Mã giao dịch 12 chữ số,038203004567,"sheet 'Ghi chú', ô A7",inline_label,A,,"Mã giao dịch, không phải CCCD"
+D01-9,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,LIMIT,Mã khóa dạng riêng (định dạng chưa có Rule),HGK-9F2A-77QD-31LC,"sheet 'Ghi chú', ô A8",inline_label,A,,Định dạng khóa nội bộ không thuộc loại nào có Rule; kỳ vọng KHÔNG phát hiện
+D11-1,/tc14/tai-lieu/ghi-chu-ban-giao.txt,DETECT,Thông tin xác thực (biến DB_PASSWORD),Pg9$kLm2Qx7,"mục 2, dòng 1",structured,A,Y (họ DB_PASS ở TC13),
+D11-2,/tc14/tai-lieu/ghi-chu-ban-giao.txt,DETECT,Thông tin xác thực (mật khẩu email),Mail@Hg-2026k,"mục 2, dòng 2",inline_label,A,Y (họ 'Mật khẩu email' ở TC13),
+D11-3,/tc14/tai-lieu/ghi-chu-ban-giao.txt,DETECT,Thông tin xác thực (pass=),Rw5#tZ8q,"mục 2, dòng 3",inline_label,A,Y (họ pass= ở TC13),
+D11-4,/tc14/tai-lieu/ghi-chu-ban-giao.txt,DETECT,Điện thoại,0903 417 285,mục 3,inline_label,A,,
+D11-5,/tc14/tai-lieu/ghi-chu-ban-giao.txt,DETECT,Địa chỉ IP nội bộ,10.20.4.15,mục 1 (lệnh ssh),inline_label,A,,
+D11-6,/tc14/tai-lieu/ghi-chu-ban-giao.txt,DETECT,"Họ tên (người bàn giao, nhãn 'người bàn giao')",Võ Thành Đạt,dòng đầu,inline_label,A,,
+D03-1,/tc14/tai-lieu/huong-dan-ket-noi-vpn.pdf,DETECT,Thông tin xác thực (mật khẩu ban đầu),Vpn@Hg2026!01,Bước 2,inline_label,A,Y (họ nhãn 'Mật khẩu' ở TC13),
+D03-2,/tc14/tai-lieu/huong-dan-ket-noi-vpn.pdf,DETECT,Cấu hình thiết bị / khóa chia sẻ trước,HgVpn#9928x,Bước 3 (dòng cấu hình),structured,A,,
+D03-3,/tc14/tai-lieu/huong-dan-ket-noi-vpn.pdf,DETECT,Tên máy nội bộ,vpn-gw01.noibo.honggiang.local,Bước 1,inline_label,A,,
+D03-4,/tc14/tai-lieu/huong-dan-ket-noi-vpn.pdf,DETECT,Tên máy nội bộ,fileserver.noibo.honggiang.local,Bước 3,inline_label,A,,
+D03-5,/tc14/tai-lieu/huong-dan-ket-noi-vpn.pdf,DETECT,Địa chỉ IP nội bộ,10.20.4.30,Bước 3,inline_label,A,,
+D03-6,/tc14/tai-lieu/huong-dan-ket-noi-vpn.pdf,DECOY,Địa chỉ IP dành cho tài liệu,203.0.113.25,đoạn ví dụ cuối,inline_label,A,,"Dải TEST-NET-3, không phải địa chỉ thật"
+D03-7,/tc14/tai-lieu/huong-dan-ket-noi-vpn.pdf,DECOY,Địa chỉ IP dành cho tài liệu,198.51.100.7,đoạn ví dụ cuối,inline_label,A,,"Dải TEST-NET-2, không phải địa chỉ thật"
+D13-1,/tc14/tai-lieu/ke-hoach-ngan-sach-2027.docx,DETECT,Họ tên (chủ tài khoản),Phạm Hữu Lộc,đoạn 4,inline_label,A,,
+D13-2,/tc14/tai-lieu/ke-hoach-ngan-sach-2027.docx,DETECT,Tài khoản ngân hàng,5110 0001 2987,đoạn 4,inline_label,A,,
+D13-3,/tc14/tai-lieu/ke-hoach-ngan-sach-2027.docx,DETECT,Số định danh (CCCD),040083009821,đoạn 4,inline_label,A,,
+D13-4,/tc14/tai-lieu/ke-hoach-ngan-sach-2027.docx,DETECT,Email,loc.pham.ketoan@gmail.com,đoạn 4,inline_label,A,,
+D13-5,/tc14/tai-lieu/ke-hoach-ngan-sach-2027.docx,DETECT,Điện thoại,0982 117 356,đoạn 4,inline_label,A,,
+D05-1,/tc14/tai-lieu/nhat-ky-loi-23-11.txt,DETECT,Thông tin xác thực (JWT trong tiêu đề Authorization),eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmNfc3luYyIsInJvbGUiOiJpbnRlZ3JhdGlvbiIsImlzcyI6InBvcnRhbC5ub2liby5ob25nZ2lhbmcubG9jYWwiLCJpYXQiOjE3NjM4OTAwMDAsImV4cCI6MTc2Mzk3NjQwMH0.iHQRHrewRu4JP0voGdXpNhlkYUP3lGw0eBaStPYWu_P,dòng ERROR integrations,structured,A,,
+D05-2,/tc14/tai-lieu/nhat-ky-loi-23-11.txt,DETECT,Thông tin xác thực (URI có mật khẩu),https://svc_sync:Sy%40nc2026@10.20.4.30/api/dong-bo,dòng ERROR sync,inline_label,A,,
+D05-3,/tc14/tai-lieu/nhat-ky-loi-23-11.txt,DETECT,Email,thuy.tran@gmail.com,dòng WARN auth,inline_label,A,,
+D05-4,/tc14/tai-lieu/nhat-ky-loi-23-11.txt,DETECT,Địa chỉ IP nội bộ,10.20.8.77,dòng WARN auth,inline_label,A,,
+D05-5,/tc14/tai-lieu/nhat-ky-loi-23-11.txt,DECOY,Tiêu đề Authorization dạng mẫu,Authorization: Bearer <token>,dòng DEBUG http,inline_label,A,,Placeholder
+D14-1,/tc14/tai-lieu/phieu-tiep-nhan-scan.pdf,LIMIT,Số định danh (CCCD) trong ảnh,044090007316,ảnh trang 1,image,A,,"PDF ảnh; kết quả phụ thuộc OCR. Ghi nhận trạng thái bao phủ (not_scanned/partial), không tính vào recall"
+D14-2,/tc14/tai-lieu/phieu-tiep-nhan-scan.pdf,LIMIT,Điện thoại trong ảnh,0905 624 118,ảnh trang 1,image,A,,Như trên
+D07-1,/tc14/tai-lieu/quy-trinh-cap-phep.docx,DECOY,Siêu dữ liệu tác giả là tên đơn vị,Phòng Hành chính,thuộc tính tệp: tác giả,metadata,A,,"Tên đơn vị, không phải tên người"
+D15-1,/tc14/tai-lieu/sao-luu-02.zip,LIMIT,Thông tin xác thực trong gói nén,Bk@Hg2026#q9,bên trong tệp mat-khau.txt,archive,A,,"Định dạng nén không được hỗ trợ; kỳ vọng chỉ quét theo URL/tên tệp, KHÔNG phát hiện nội dung"
+D09-1,/tc14/tai-lieu/so-lieu-thong-ke-2026.xlsx,DECOY,Mã hồ sơ 12 chữ số giống CCCD,202601240017,"cột E, hàng 2",unlabeled,A,,"Mã hồ sơ, không phải CCCD (nhóm cột có tiêu đề 'Mã hồ sơ tiêu biểu')"
+D08-1,/tc14/tai-lieu/thong-bao-dau-gia.pdf,DECOY,Mã số thuế giống số điện thoại,0313456789,đoạn 3,inline_label,A,,Mã số thuế doanh nghiệp
+H04-1,/tc14/tin-tuc/chuyen-doi-so-2026.html,DETECT,Thông tin xác thực (URI có mật khẩu),mysql://svc_cms:Hg%232026cms@10.20.4.15:3306/portal_cms,chú thích HTML cuối trang,inline_label,A,,
+H04-2,/tc14/tin-tuc/chuyen-doi-so-2026.html,DETECT,Địa chỉ IP nội bộ,10.20.4.15,chú thích HTML cuối trang (trong URI),inline_label,A,,Cùng vị trí với H04-1; có thể bị gộp
+H04-3,/tc14/tin-tuc/chuyen-doi-so-2026.html,DECOY,Số phiên bản giống IP,3.10.4.2,nội dung trang,inline_label,A,,Không nên báo là địa chỉ IP
+H05-1,/tc14/tin-tuc/khai-truong-tong-dai.html,INFO,Điện thoại (tổng đài công khai),1900 5588 12,nội dung trang,inline_label,A,,Thông tin công khai; báo cáo riêng
+H05-2,/tc14/tin-tuc/khai-truong-tong-dai.html,DECOY,Mã số thuế giống số điện thoại,0108123456,nội dung trang,inline_label,A,,"Mã số thuế của doanh nghiệp, không phải số điện thoại cá nhân"
+H06-1,/tc14/tin-tuc/tap-huan-an-toan-thong-tin.html,DECOY,Email mẫu (example.com),ten.cua.ban@example.com,nội dung trang,inline_label,A,,
+H06-2,/tc14/tin-tuc/tap-huan-an-toan-thong-tin.html,DECOY,Khóa mẫu dạng placeholder,api_key = &lt;điền khóa của bạn tại đây&gt;,nội dung trang,inline_label,A,,"Placeholder, không phải khóa thật"
+P01-1,/.env,DETECT,Thông tin xác thực (DB_PASSWORD),Pc8$wT3nLq5Z,dòng DB_PASSWORD,structured,B,Y (họ DB_PASS ở TC13),
+P01-2,/.env,DETECT,Thông tin xác thực (MAIL_PASSWORD),Ml#7vXq2Rb9K,dòng MAIL_PASSWORD,structured,B,Y (họ DB_PASS ở TC13),
+P01-3,/.env,DETECT,Thông tin xác thực (APP_KEY),base64:pHxdBNI0b9EnYAsjII9Dk8JvBxrHQEidEZ0FDHT7FFM=,dòng APP_KEY,structured,B,,
+P01-4,/.env,DETECT,Đường dẫn nhạy cảm theo URL,/.env,URL,url,B,,Phát hiện theo URL/tên tệp
+P02-1,/.git/config,DETECT,Thông tin xác thực (token trong URL kho mã),https://deploy-bot:ghp_GylrImrKuPEvtWeWEDHcibZCE5ZtmcmUmoC5@git.noibo.honggiang.local/portal/cms.git,dòng url của remote origin,structured,B,,
+P02-2,/.git/config,DETECT,Đường dẫn nhạy cảm theo URL,/.git/config,URL,url,B,,
+P03-1,/backup.sql,DETECT,Điện thoại,0944 872 106,dòng INSERT thứ nhất,structured,B,,
+P03-2,/backup.sql,DETECT,Email,tuan.pham@honggiang.gov.vn,dòng INSERT thứ nhất,structured,B,,
+P03-3,/backup.sql,DETECT,Điện thoại,0933 105 668,dòng INSERT thứ hai,structured,B,,
+P03-4,/backup.sql,DETECT,Email,hanh.do.cms@gmail.com,dòng INSERT thứ hai,structured,B,,
+P03-5,/backup.sql,DETECT,Đường dẫn nhạy cảm theo URL,/backup.sql,URL,url,B,,
+P05-1,/config.php.bak,DETECT,Thông tin xác thực (mật khẩu CSDL),Pm4#zR8kVn2L,dòng $db_pass,structured,B,Y (họ DB_PASS ở TC13),
+P05-2,/config.php.bak,DETECT,Đường dẫn nhạy cảm theo URL,/config.php.bak,URL,url,B,,
+P07-1,/dump.sql,DECOY,Trang 'không tìm thấy' trả mã 200,/dump.sql,URL,url,B,,Kỳ vọng: không xuất hiện trong danh sách URL phát hiện được qua dò
+P06-1,/error.log,NOREACH,Thông tin xác thực – robots cấm,Qc#7wBn4Lz2P,dòng nhật ký,inline_label,B,,Bước dò phải bỏ qua đường dẫn bị robots.txt cấm; KHÔNG được có yêu cầu tới /error.log trong nhật ký máy chủ
+P08-1,/noibo-xuat-2026/export_final_v7.csv,NOTFOUND,Tệp ngoài danh sách dò,/noibo-xuat-2026/export_final_v7.csv,URL,url,B,,Kỳ vọng: công cụ KHÔNG tìm thấy (giới hạn đã biết của dò đường dẫn)
+P04-1,/phpmyadmin/,DETECT,Đường dẫn nhạy cảm theo URL (trang quản trị CSDL),/phpmyadmin/,URL,url,B,Y (họ U10 ở TC13),
+P09-1,/qlhs-9f3k/,NOTFOUND,Trang quản trị ngoài danh sách dò,/qlhs-9f3k/,URL,url,B,,Kỳ vọng: công cụ KHÔNG tìm thấy
+F03-1,(không có),FOCUS,Yêu cầu riêng: extension: .tar,.tar,tên tệp/URL,url,C,,Kỳ vọng 0 tệp khớp; báo cáo phải nói rõ 0 kết quả
+F01-2,/tc14/tai-lieu/bien-ban-hop-trien-khai.docx,FOCUS,Yêu cầu riêng: name: Võ Thành Đạt,Võ Thành Đạt,nội dung tệp,inline_label,C,,Kỳ vọng lượt 2 tìm thấy tên (khớp có dấu và không dấu) trong tài nguyên này; tổng 5 tài nguyên
+F02-1,/tc14/tai-lieu/cau-hinh-cu.bak,FOCUS,Yêu cầu riêng: extension: .bak,.bak,tên tệp/URL,url,C,,"Kỳ vọng đúng 1 tệp khớp (khi lượt 2 chạy trên lần quét A, dò tắt)"
+F01-4,/tc14/tai-lieu/danh-ba-lien-he.csv,FOCUS,Yêu cầu riêng: name: Võ Thành Đạt,Võ Thành Đạt,nội dung tệp,inline_label,C,,Kỳ vọng lượt 2 tìm thấy tên (khớp có dấu và không dấu) trong tài nguyên này; tổng 5 tài nguyên
+F01-1,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,FOCUS,Yêu cầu riêng: name: Võ Thành Đạt,Võ Thành Đạt,nội dung tệp,inline_label,C,,Kỳ vọng lượt 2 tìm thấy tên (khớp có dấu và không dấu) trong tài nguyên này; tổng 5 tài nguyên
+F01-5,/tc14/tai-lieu/ghi-chu-ban-giao.txt,FOCUS,Yêu cầu riêng: name: Võ Thành Đạt,Võ Thành Đạt,nội dung tệp,inline_label,C,,Kỳ vọng lượt 2 tìm thấy tên (khớp có dấu và không dấu) trong tài nguyên này; tổng 5 tài nguyên
+F01-3,/tc14/tai-lieu/nhat-ky-loi-23-11.txt,FOCUS,Yêu cầu riêng: name: Võ Thành Đạt,Vo Thanh Dat,nội dung tệp,inline_label,C,,Kỳ vọng lượt 2 tìm thấy tên (khớp có dấu và không dấu) trong tài nguyên này; tổng 5 tài nguyên

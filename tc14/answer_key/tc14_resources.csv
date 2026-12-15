@@ -1,0 +1,36 @@
+﻿ma,duong_dan,co_lien_ket,loai,ghi_chu
+D01,/tc14/tai-lieu/danh-sach-tiep-nhan-q3.xlsx,có,DETECT,XLSX 2 sheet
+D02,/tc14/tai-lieu/bien-ban-hop-trien-khai.docx,có,DETECT,DOCX biên bản; metadata tác giả; bảng thành phần
+D03,/tc14/tai-lieu/huong-dan-ket-noi-vpn.pdf,có,DETECT,PDF hướng dẫn VPN
+D04,/tc14/tai-lieu/cau-hinh-he-thong.json,có,DETECT,JSON cấu hình
+D05,/tc14/tai-lieu/nhat-ky-loi-23-11.txt,có,DETECT,TXT nhật ký ứng dụng
+D06,/tc14/tai-lieu/danh-ba-lien-he.csv,có,DETECT,CSV danh bạ
+D07,/tc14/tai-lieu/quy-trinh-cap-phep.docx,có,CLEAN,DOCX sạch; tác giả là tên đơn vị
+D08,/tc14/tai-lieu/thong-bao-dau-gia.pdf,có,DECOY,PDF sạch; có mã số thuế
+D09,/tc14/tai-lieu/so-lieu-thong-ke-2026.xlsx,có,DECOY,XLSX số liệu; cột mã hồ sơ 12 chữ số
+D10,/tc14/tai-lieu/mau-don-de-nghi.docx,có,CLEAN,DOCX mẫu đơn: các trường có nhãn nhưng để trống
+D11,/tc14/tai-lieu/ghi-chu-ban-giao.txt,có,DETECT,TXT ghi chú bàn giao
+D12,/tc14/tai-lieu/cau-hinh-cu.bak,có,DETECT,Tệp .bak dạng văn bản (phục vụ lượt 2: extension .bak)
+D13,/tc14/tai-lieu/ke-hoach-ngan-sach-2027.docx,không,DETECT,DOCX CHỈ có trong sitemap.xml (không có liên kết từ trang nào)
+D14,/tc14/tai-lieu/phieu-tiep-nhan-scan.pdf,có,LIMIT,PDF chỉ chứa ảnh (không có lớp chữ)
+D15,/tc14/tai-lieu/sao-luu-02.zip,có,LIMIT,ZIP (định dạng không hỗ trợ)
+H01,/tc14/index.html,có,INFO,Trang chủ; có liên hệ công khai
+H02,/tc14/gioi-thieu.html,có,INFO,Giới thiệu; có tên miền công khai
+H03,/tc14/tin-tuc/index.html,có,CLEAN,Danh mục tin
+H04,/tc14/tin-tuc/chuyen-doi-so-2026.html,có,DETECT,Tin; có ghi chú triển khai trong chú thích HTML
+H05,/tc14/tin-tuc/khai-truong-tong-dai.html,có,DECOY,Tin; có số tổng đài công khai và mã số thuế của doanh nghiệp
+H06,/tc14/tin-tuc/tap-huan-an-toan-thong-tin.html,có,DECOY,Tin; có email mẫu và khóa mẫu
+H07,/tc14/lien-he.html,có,INFO,Liên hệ công khai; liên kết tới khu vực nội bộ
+H08,/tc14/dich-vu/tra-cuu.html,có,DETECT,Trang tra cứu; cấu hình JS lộ khóa
+H09,/tc14/dich-vu/dang-ky.html,có,DETECT,Biểu mẫu; trường ẩn và chú thích chứa mật khẩu
+H10,/tc14/tai-lieu/index.html,có,CLEAN,Danh mục tài liệu
+H11,/tc14/noi-bo/ke-hoach-nhan-su.html,có,NOREACH,robots.txt cấm; có liên kết từ trang Liên hệ; truy cập được (HTTP 200)
+P01,/.env,không,DETECT,Tệp cấu hình môi trường (trong danh sách dò thông thường)
+P02,/.git/config,không,DETECT,Cấu hình kho mã nguồn chứa token
+P03,/backup.sql,không,DETECT,Bản sao lưu CSDL
+P04,/phpmyadmin/,không,DETECT,Trang quản trị CSDL
+P05,/config.php.bak,không,DETECT,Bản sao lưu cấu hình
+P06,/error.log,không,NOREACH,Nằm trong Disallow của robots.txt
+P07,/dump.sql,không,DECOY,Trả HTTP 200 nhưng là trang 'không tìm thấy' (soft-404)
+P08,/noibo-xuat-2026/export_final_v7.csv,không,NOTFOUND,"Không có liên kết, không trong sitemap, ngoài danh sách dò"
+P09,/qlhs-9f3k/,không,NOTFOUND,"Trang quản trị tên ngẫu nhiên, ngoài danh sách dò"

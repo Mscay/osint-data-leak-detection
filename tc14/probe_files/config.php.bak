@@ -1,0 +1,6 @@
+<?php
+// Sao lưu cấu hình trước khi nâng cấp
+$db_host = '10.20.4.15';
+$db_user = 'svc_cms';
+$db_pass = 'Pm4#zR8kVn2L';
+?>

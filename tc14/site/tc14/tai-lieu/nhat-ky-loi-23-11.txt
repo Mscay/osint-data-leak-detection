@@ -1,0 +1,40 @@
+2026-11-23 08:01:07 INFO  http       GET /api/thu-tuc?trang=1 200 41ms
+2026-11-23 08:02:14 INFO  http       GET /api/thu-tuc?trang=2 200 38ms
+2026-11-23 08:03:21 WARN  cache      Bộ nhớ đệm danh mục hết hạn, nạp lại từ cơ sở dữ liệu
+2026-11-23 08:04:28 INFO  http       GET /api/ho-so/tra-cuu 200 112ms
+2026-11-23 08:05:35 INFO  mailer     Gửi thông báo trạng thái hồ sơ thành công
+2026-11-23 08:06:42 WARN  http       GET /api/ho-so/chi-tiet 504 timeout sau 8000ms
+2026-11-23 08:07:49 INFO  scheduler  Hoàn tất phiên đồng bộ, 214 bản ghi
+2026-11-23 08:08:56 INFO  scheduler  Bắt đầu phiên đồng bộ danh mục thủ tục
+2026-11-23 08:09:03 INFO  http       GET /api/thu-tuc?trang=1 200 41ms
+2026-11-23 08:10:31 ERROR integrations  Gọi dịch vụ liên thông thất bại, tiêu đề Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJzdmNfc3luYyIsInJvbGUiOiJpbnRlZ3JhdGlvbiIsImlzcyI6InBvcnRhbC5ub2liby5ob25nZ2lhbmcubG9jYWwiLCJpYXQiOjE3NjM4OTAwMDAsImV4cCI6MTc2Mzk3NjQwMH0.iHQRHrewRu4JP0voGdXpNhlkYUP3lGw0eBaStPYWu_P
+2026-11-23 08:10:10 INFO  http       GET /api/thu-tuc?trang=2 200 38ms
+2026-11-23 08:11:17 WARN  cache      Bộ nhớ đệm danh mục hết hạn, nạp lại từ cơ sở dữ liệu
+2026-11-23 08:12:24 INFO  http       GET /api/ho-so/tra-cuu 200 112ms
+2026-11-23 08:13:31 INFO  mailer     Gửi thông báo trạng thái hồ sơ thành công
+2026-11-23 08:14:38 WARN  http       GET /api/ho-so/chi-tiet 504 timeout sau 8000ms
+2026-11-23 08:16:02 ERROR sync          Không kết nối được https://svc_sync:Sy%40nc2026@10.20.4.30/api/dong-bo (connection refused)
+2026-11-23 08:15:45 INFO  scheduler  Hoàn tất phiên đồng bộ, 214 bản ghi
+2026-11-23 08:16:52 INFO  scheduler  Bắt đầu phiên đồng bộ danh mục thủ tục
+2026-11-23 08:17:59 INFO  http       GET /api/thu-tuc?trang=1 200 41ms
+2026-11-23 08:18:06 INFO  http       GET /api/thu-tuc?trang=2 200 38ms
+2026-11-23 08:19:13 WARN  cache      Bộ nhớ đệm danh mục hết hạn, nạp lại từ cơ sở dữ liệu
+2026-11-23 08:20:20 INFO  http       GET /api/ho-so/tra-cuu 200 112ms
+2026-11-23 08:23:47 WARN  auth          Đăng nhập thất bại nhiều lần, user=thuy.tran@gmail.com, nguồn 10.20.8.77
+2026-11-23 08:21:27 INFO  mailer     Gửi thông báo trạng thái hồ sơ thành công
+2026-11-23 08:22:34 WARN  http       GET /api/ho-so/chi-tiet 504 timeout sau 8000ms
+2026-11-23 08:23:41 INFO  scheduler  Hoàn tất phiên đồng bộ, 214 bản ghi
+2026-11-23 08:24:48 INFO  scheduler  Bắt đầu phiên đồng bộ danh mục thủ tục
+2026-11-23 08:25:55 INFO  http       GET /api/thu-tuc?trang=1 200 41ms
+2026-11-23 08:30:12 INFO  audit         Người dùng Vo Thanh Dat thay đổi cấu hình bộ lọc, phiên 77c1
+2026-11-23 08:26:02 INFO  http       GET /api/thu-tuc?trang=2 200 38ms
+2026-11-23 08:27:09 WARN  cache      Bộ nhớ đệm danh mục hết hạn, nạp lại từ cơ sở dữ liệu
+2026-11-23 08:28:16 INFO  http       GET /api/ho-so/tra-cuu 200 112ms
+2026-11-23 08:29:23 INFO  mailer     Gửi thông báo trạng thái hồ sơ thành công
+2026-11-23 08:37:55 DEBUG http          Authorization: Bearer <token> (mẫu, đã ẩn)
+2026-11-23 08:30:30 WARN  http       GET /api/ho-so/chi-tiet 504 timeout sau 8000ms
+2026-11-23 08:31:37 INFO  scheduler  Hoàn tất phiên đồng bộ, 214 bản ghi
+2026-11-23 08:32:44 INFO  scheduler  Bắt đầu phiên đồng bộ danh mục thủ tục
+2026-11-23 08:33:51 INFO  http       GET /api/thu-tuc?trang=1 200 41ms
+2026-11-23 08:34:58 INFO  http       GET /api/thu-tuc?trang=2 200 38ms
+2026-11-23 08:35:05 WARN  cache      Bộ nhớ đệm danh mục hết hạn, nạp lại từ cơ sở dữ liệu

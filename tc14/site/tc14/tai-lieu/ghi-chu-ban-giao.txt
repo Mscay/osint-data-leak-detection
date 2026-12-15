@@ -1,0 +1,18 @@
+GHI CHÚ BÀN GIAO HỆ THỐNG (nội bộ)
+Ngày 24/11/2026 - người bàn giao: Võ Thành Đạt
+
+1. Môi trường chạy
+- Máy chủ ứng dụng: truy cập qua ssh quantri@10.20.4.15 -p 2222
+- Dịch vụ cơ sở dữ liệu chạy cùng máy chủ, sao lưu lúc 01 giờ sáng hằng ngày.
+
+2. Thông tin cần giữ
+DB_PASSWORD=Pg9$kLm2Qx7
+mật khẩu email dịch vụ: Mail@Hg-2026k
+pass=Rw5#tZ8q (tài khoản bảo trì, đổi sau khi nghiệm thu)
+
+3. Liên hệ khi có sự cố
+Gọi anh Đạt theo số 0903 417 285; ngoài giờ có thể nhắn tin, anh sẽ phản hồi trong vòng 30 phút.
+
+4. Việc còn tồn
+- Cập nhật tài liệu hướng dẫn sử dụng cho cán bộ mới.
+- Rà soát lại phân quyền thư mục dùng chung và xóa các tài khoản không còn sử dụng.

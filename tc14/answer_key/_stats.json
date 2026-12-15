@@ -1,0 +1,35 @@
+{
+  "total_items": 128,
+  "by_class": {
+    "DETECT": 90,
+    "DECOY": 14,
+    "INFO": 6,
+    "NOREACH": 4,
+    "LIMIT": 5,
+    "NOTFOUND": 2,
+    "FOCUS": 7
+  },
+  "run_A": {
+    "DETECT": 76,
+    "DECOY": 13,
+    "INFO": 6,
+    "NOREACH": 3,
+    "LIMIT": 5
+  },
+  "run_B": {
+    "DETECT": 14,
+    "DECOY": 1,
+    "NOREACH": 1,
+    "NOTFOUND": 2
+  },
+  "detect_by_layout": {
+    "structured": 46,
+    "inline_label": 25,
+    "metadata": 2,
+    "table_header": 12,
+    "url": 5
+  },
+  "detect_seen_family": 23,
+  "resources": 35,
+  "problems": []
+}

@@ -1,0 +1,47 @@
+{
+  "/.env": {
+    "file": "dot_env",
+    "ctype": "text/plain",
+    "soft404": false
+  },
+  "/.git/config": {
+    "file": "dot_git_config",
+    "ctype": "text/plain",
+    "soft404": false
+  },
+  "/backup.sql": {
+    "file": "backup.sql",
+    "ctype": "text/plain",
+    "soft404": false
+  },
+  "/phpmyadmin/": {
+    "file": "phpmyadmin_index.html",
+    "ctype": "text/html",
+    "soft404": false
+  },
+  "/config.php.bak": {
+    "file": "config.php.bak",
+    "ctype": "text/plain",
+    "soft404": false
+  },
+  "/error.log": {
+    "file": "error.log",
+    "ctype": "text/plain",
+    "soft404": false
+  },
+  "/dump.sql": {
+    "file": "dump_soft404.html",
+    "ctype": "text/html",
+    "soft404": true
+  },
+  "/noibo-xuat-2026/export_final_v7.csv": {
+    "file": "export_final_v7.csv",
+    "ctype": "text/csv",
+    "soft404": false
+  },
+  "/qlhs-9f3k/": {
+    "file": "qlhs_admin.html",
+    "ctype": "text/html",
+    "soft404": false
+  }
+}

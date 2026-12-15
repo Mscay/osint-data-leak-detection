@@ -1,0 +1,30 @@
+{
+  "he_thong": "he-thong-quan-ly-ho-so",
+  "phien_ban": "2.4.1",
+  "co_so_du_lieu": {
+    "host": "10.20.4.15",
+    "port": 3306,
+    "user": "svc_cms",
+    "password": "Hg#2026cms!x"
+  },
+  "thu_dien_tu": {
+    "host": "mail.noibo.honggiang.local",
+    "username": "no-reply",
+    "pass": "Ml!Hg2026relay9"
+  },
+  "bao_mat": {
+    "jwt_secret": "ogXvQGn2VTk9UL9kvHHBCaNg7m2Dpd5uMclj4rfSBV5YnMDu",
+    "api_key": "<điền khóa tại đây>"
+  },
+  "dam_may": {
+    "access_key_id": "AKIAGB5DLZQEKH3PHDEX",
+    "secret_access_key": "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"
+  },
+  "thong_bao": {
+    "slack_bot_token": "xoxb-111804488597-914698551034-xzJZYAf1ctBm4UKvWgMpLOCC"
+  },
+  "thanh_toan": {
+    "khoa_that": "sk_live_CA1IsD6neMHrxAwnCIVRfnNp"
+  },
+  "ghi_chu": "Tệp cấu hình mẫu dùng cho môi trường kiểm thử, cập nhật ngày 22/11/2026."
+}
