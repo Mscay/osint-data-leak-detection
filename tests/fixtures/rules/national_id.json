@@ -1,0 +1,54 @@
+{
+  "national_id.cccd_cmnd_labeled": {
+    "should_match": [
+      "Số CCCD: 001099000001",
+      "CMND số 123456789",
+      "Căn cước công dân số 079200000001",
+      "số định danh cá nhân: 001099000001"
+    ],
+    "should_not_match": [
+      "CCCD hotline 1900 1234",
+      "Số CCCD: 001499000001",
+      "CMND: 12345678",
+      "CCCD: 0010990000011"
+    ]
+  },
+  "national_id.cccd_unlabeled": {
+    "should_match": [
+      "001099000001",
+      "079200000001",
+      "Mã 001199000002"
+    ],
+    "should_not_match": [
+      "001499000001",
+      "0010990000011",
+      "12345"
+    ]
+  },
+  "national_id.tax_id_labeled": {
+    "should_match": [
+      "Mã số thuế: 0312345678",
+      "MST 0312345678-001",
+      "Tax ID: 0101234567",
+      "mã số thuế (MST): 0312345678001"
+    ],
+    "should_not_match": [
+      "Mã số thuế: 031234567",
+      "MST: 03123456789",
+      "Mã số thuế: ABC",
+      "Số điện thoại: 0312345678"
+    ]
+  },
+  "national_id.passport_labeled": {
+    "should_match": [
+      "Hộ chiếu: B1234567",
+      "Passport No. C12345678",
+      "hộ chiếu số P7654321"
+    ],
+    "should_not_match": [
+      "Hộ chiếu: b1234567 (chữ thường)",
+      "Hộ chiếu: 1234567",
+      "Passport: B123456"
+    ]
+  }
+}

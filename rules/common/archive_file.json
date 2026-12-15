@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "common_archive_file",
+  "name": "Common rules: archive file",
+  "description": "Bộ Common Rule P21 (đợt 2) cho Category archive_file.",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "archive_file.suffix",
+      "rule_version": 1,
+      "name": "Hậu tố tệp nén",
+      "description": "Tên tệp kết thúc bằng zip, rar, 7z, tar, tgz, gz, bz2, xz hoặc zst.",
+      "category_id": "archive_file",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "source_url",
+          "component": "basename"
+        },
+        {
+          "target": "final_url",
+          "component": "basename"
+        },
+        {
+          "target": "local_file_name"
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "\\.(?:zip|rar|7z|tar|tgz|gz|bz2|xz|zst)$",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Tên tệp không chứng minh nội dung là tệp nén hợp lệ hoặc có dữ liệu nhạy cảm.",
+        "Tệp nén công khai có chủ đích (bộ cài, tài liệu tải về) là bình thường; .sql.gz cũng khớp Rule database_dump.suffix."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "archive_file.site_content_name",
+      "rule_version": 1,
+      "name": "Tên tệp nén gợi ý toàn bộ website hoặc mã nguồn",
+      "description": "Tên tệp nén bắt đầu bằng www, public_html, htdocs, wwwroot, website, source, src, webapp...",
+      "category_id": "archive_file",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "source_url",
+          "component": "basename"
+        },
+        {
+          "target": "final_url",
+          "component": "basename"
+        },
+        {
+          "target": "local_file_name"
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "^(?:www|public_html|htdocs|wwwroot|webroot|website|site|source|src|webapp|full[-_]?site|all[-_]?files)(?:[._\\-][a-z0-9]{1,20}){0,4}\\.(?:zip|rar|7z|tar|tgz|gz)$",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Tên như source.zip hoặc site.zip có thể là bộ mẫu công khai của một thư viện.",
+        "Với local_file_name, hậu tố hash do Collection thêm vẫn được chấp nhận."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

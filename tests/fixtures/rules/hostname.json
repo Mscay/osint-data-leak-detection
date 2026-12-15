@@ -1,0 +1,36 @@
+{
+  "hostname.internal_suffix_fqdn": {
+    "should_match": [
+      "Máy chủ db01.corp.local đang chạy",
+      "Truy cập git.internal",
+      "srv-web01.example.lan",
+      "File share fs1.intranet",
+      "nas.home.arpa"
+    ],
+    "should_not_match": [
+      "Tệp settings.local.py nằm trong dự án",
+      "Trang example.com công khai",
+      "Tên local-host đơn",
+      "Địa chỉ 192.0.2.5",
+      "envx.localdomainx",
+      "config.local.json"
+    ]
+  },
+  "hostname.labeled_hostname": {
+    "should_match": [
+      "Hostname: srv-web01",
+      "computer name = DESKTOP-ABC123",
+      "Tên máy chủ: db01.example.vn",
+      "SERVER_NAME=app-node-7",
+      "tên thiết bị: switch-tang-3"
+    ],
+    "should_not_match": [
+      "Hostname:",
+      "Tên đăng nhập: admin",
+      "hostname = ",
+      "machine learning: nhận diện",
+      "host: srv",
+      "Tên máy:"
+    ]
+  }
+}

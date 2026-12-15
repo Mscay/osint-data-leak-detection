@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "common_ip_address",
+  "name": "Common rules: ip address",
+  "description": "Bộ Common Rule P21 (đợt 1) cho Category ip_address.",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "ip_address.ipv4",
+      "rule_version": 4,
+      "name": "Địa chỉ IPv4",
+      "description": "Địa chỉ IPv4 hợp lệ về dải octet.",
+      "category_id": "ip_address",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        },
+        {
+          "target": "source_url",
+          "component": "host"
+        },
+        {
+          "target": "final_url",
+          "component": "host"
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?<![\\d.])(?:(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(?!\\d)(?!\\.\\d)",
+        "case_sensitive": true
+      },
+      "validators": [
+        {
+          "name": "not_netmask",
+          "params": {}
+        },
+        {
+          "name": "not_near_keywords",
+          "params": {
+            "keywords": [
+              "phiên bản",
+              "version",
+              "firmware"
+            ],
+            "side": "before",
+            "distance": 12
+          }
+        },
+        {
+          "name": "not_documentation_ip",
+          "params": {}
+        }
+      ],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Số phiên bản phần mềm dạng 1.2.3.4.",
+        "Địa chỉ công khai của chính cơ quan là bình thường.",
+        "v2: loại mặt nạ mạng/wildcard (255.255.255.0, 0.0.0.255) bằng validator not_netmask.",
+        "v3: loại số phiên bản đứng sau nhãn 'phiên bản'/'version'/'firmware' bằng validator not_near_keywords.",
+        "v4: validator not_documentation_ip loại 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 (dải dành cho tài liệu, RFC 5737)."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "ip_address.ipv6_full",
+      "rule_version": 1,
+      "name": "Địa chỉ IPv6 dạng đầy đủ",
+      "description": "IPv6 8 nhóm; dạng nén (::) chưa hỗ trợ ở P21.",
+      "category_id": "ip_address",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?<![0-9a-f:])(?:[0-9a-f]{1,4}:){7}[0-9a-f]{1,4}(?![0-9a-f:])",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Dạng nén :: chưa được nhận diện (cần validator ở P28)."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

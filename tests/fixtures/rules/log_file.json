@@ -1,0 +1,16 @@
+{
+  "log_file.suffix": {
+    "should_match": [
+      "error.log",
+      "access.log.1",
+      "debug.log.2.gz",
+      "session.har"
+    ],
+    "should_not_match": [
+      "log.html",
+      "catalog.txt",
+      "a.logo",
+      "archive.har.bak"
+    ]
+  }
+}

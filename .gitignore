@@ -1,0 +1,11 @@
+﻿output/
+**/_store/
+_store/
+backup*/
+_backup*/
+tool_check_backup*/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+.env

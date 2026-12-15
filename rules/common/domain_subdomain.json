@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "common_domain_subdomain",
+  "name": "Common rules: domain subdomain",
+  "description": "Bộ Common Rule P21 (đợt 2) cho Category domain_subdomain.",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "domain_subdomain.fqdn_vn_public_sector",
+      "rule_version": 2,
+      "name": "Tên miền khu vực công của Việt Nam",
+      "description": "Tên miền hoặc tên miền con kết thúc bằng gov.vn hoặc edu.vn.",
+      "category_id": "domain_subdomain",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?:(?<=%2f)|(?<![a-z0-9.\\-%]))[a-z0-9](?:[a-z0-9\\-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9\\-]{0,61}[a-z0-9])?){0,5}\\.(?:gov|edu)\\.vn(?![a-z0-9\\-]|\\.[a-z0-9])",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Tên miền cơ quan nhà nước và trường học trong tin tức, liên kết công khai là bình thường.",
+        "Rule không biết tên miền nào thuộc mục tiêu đang xét; việc liên hệ với mục tiêu thuộc Rule Target-specific (P22).",
+        "v2: tên miền ngay sau '%2f' (dấu '/' mã hóa phần trăm trong URL chuyển hướng) được tính từ sau '%2f', không dính '2f'."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "domain_subdomain.service_labeled_subdomain",
+      "rule_version": 2,
+      "name": "Tên miền con có nhãn dịch vụ hoặc môi trường",
+      "description": "Tên miền con bắt đầu bằng nhãn gợi ý môi trường kiểm thử hoặc dịch vụ nội bộ (admin, dev, staging, vpn, git...).",
+      "category_id": "domain_subdomain",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?:(?<=%2f)|(?<![a-z0-9.\\-%]))(?:admin|dev|test|staging|stg|uat|internal|intranet|vpn|git|gitlab|jenkins|jira|sso|backup|db|beta|demo|sandbox)\\.(?:[a-z0-9](?:[a-z0-9\\-]{0,61}[a-z0-9])?\\.){1,5}(?!(?:png|jpe?g|gif|svg|webp|css|js|json|html?|php|txt|md|xml|pdf|docx?|xlsx?|csv|zip|log|py|java|map|ini|conf|ya?ml|exe|dll|so|bak|sql)\\b)[a-z]{2,24}(?![a-z0-9\\-]|\\.[a-z0-9])",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "low",
+      "false_positive_notes": [
+        "Nhãn như dev, test, demo xuất hiện trong tên miền công khai có chủ đích (trang demo, cổng thử nghiệm).",
+        "Tên tệp dạng test.config.json bị loại bằng danh sách đuôi tệp, nhưng danh sách này không đầy đủ.",
+        "v2: tên miền ngay sau '%2f' (dấu '/' mã hóa phần trăm trong URL chuyển hướng) được tính từ sau '%2f', không dính '2f'."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

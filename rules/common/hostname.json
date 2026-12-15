@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "common_hostname",
+  "name": "Common rules: hostname",
+  "description": "Bộ Common Rule P21 (đợt 2) cho Category hostname.",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "hostname.internal_suffix_fqdn",
+      "rule_version": 1,
+      "name": "Tên máy có hậu tố mạng nội bộ",
+      "description": "Tên đầy đủ kết thúc bằng .local, .internal, .lan, .corp, .intranet, .localdomain hoặc .home.arpa.",
+      "category_id": "hostname",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        },
+        {
+          "target": "source_url",
+          "component": "host"
+        },
+        {
+          "target": "final_url",
+          "component": "host"
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?<![a-z0-9._\\-])[a-z0-9](?:[a-z0-9\\-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9\\-]{0,61}[a-z0-9])?){0,4}\\.(?:local|internal|lan|corp|intranet|localdomain|home\\.arpa)(?![a-z0-9\\-]|\\.[a-z0-9])",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Tên tệp cấu hình dạng settings.local hoặc config.local có thể khớp.",
+        "Địa chỉ .local trong tài liệu hướng dẫn mạng gia đình hoặc mDNS là bình thường."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "hostname.labeled_hostname",
+      "rule_version": 1,
+      "name": "Tên máy kèm nhãn",
+      "description": "Giá trị đi sau nhãn hostname, computer name, server name hoặc tên máy/máy chủ/thiết bị.",
+      "category_id": "hostname",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?:host[ _\\-]?name|computer[ _\\-]?name|server[ _\\-]?name|machine[ _\\-]?name|tên\\s+(?:máy\\s+chủ|máy|thiết\\s+bị))[ \\t]{0,3}[:=][ \\t]{0,3}[a-z0-9][a-z0-9.\\-]{1,62}",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "low",
+      "false_positive_notes": [
+        "Giá trị giữ chỗ như localhost, server, example vẫn khớp.",
+        "Tài liệu hướng dẫn cấu hình thường có dòng hostname: mẫu."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

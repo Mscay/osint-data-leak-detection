@@ -1,0 +1,20 @@
+{
+  "configuration_file.known_config_name": {
+    "should_match": [
+      ".env",
+      ".env.production",
+      "web.config",
+      "wp-config.php",
+      "appsettings.Development.json",
+      "application-prod.yml",
+      ".htpasswd"
+    ],
+    "should_not_match": [
+      "env",
+      "config.html",
+      "web.config.bak",
+      "environment.txt",
+      "application.properties.bak"
+    ]
+  }
+}

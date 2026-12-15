@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "common_national_id",
+  "name": "Common rules: national id",
+  "description": "Bộ Common Rule P21 (đợt 1) cho Category national_id.",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "national_id.cccd_cmnd_labeled",
+      "rule_version": 1,
+      "name": "CCCD/CMND kèm nhãn",
+      "description": "Số 12 chữ số (CCCD) hoặc 9 chữ số (CMND) đứng sau nhãn CCCD/CMND/số định danh.",
+      "category_id": "national_id",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?:\\bCCCD\\b|\\bCMND\\b|căn\\s+cước(?:\\s+công\\s+dân)?|chứng\\s+minh(?:\\s+nhân\\s+dân)?|số\\s+định\\s+danh(?:\\s+cá\\s+nhân)?)[^\\d\\n]{0,30}(?<!\\d)(?:\\d{3}[0-3]\\d{8}|\\d{9})(?!\\d)",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": true
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Ví dụ minh họa trong văn bản hướng dẫn.",
+        "Cấu trúc 3 số mã tỉnh/nơi khai sinh + 1 số thế kỷ-giới tính (0-3) + 2 số năm sinh + 6 số ngẫu nhiên; mã tỉnh chưa được ràng buộc."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "national_id.cccd_unlabeled",
+      "rule_version": 1,
+      "name": "Chuỗi 12 số có cấu trúc CCCD",
+      "description": "12 chữ số có chữ số thứ 4 trong 0-3, không cần nhãn.",
+      "category_id": "national_id",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?<!\\d)\\d{3}[0-3]\\d{8}(?!\\d)",
+        "case_sensitive": true
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": true
+      },
+      "confidence_hint": "low",
+      "false_positive_notes": [
+        "Rất nhiều dương tính giả: dấu thời gian YYYYMMDDHHMM, số tài khoản, mã hồ sơ.",
+        "Tắt mặc định cho tới khi có validator vn_national_id_structure (P28)."
+      ],
+      "enabled": false,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "national_id.tax_id_labeled",
+      "rule_version": 1,
+      "name": "Mã số thuế kèm nhãn",
+      "description": "Mã số thuế 10 chữ số, hoặc 13 chữ số / 10-3 chữ số (đơn vị phụ thuộc), đứng sau nhãn 'mã số thuế'/'MST'/'tax id'.",
+      "category_id": "national_id",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?<!\\w)(?:mã[ \\t]+số[ \\t]+thuế|ma[ \\t]+so[ \\t]+thue|mã[ \\t]+số[ \\t]+doanh[ \\t]+nghiệp|MST|tax[ \\t]+(?:id|code|number))(?!\\w)[^\\d\\n]{0,15}(?P<value>\\d{10}(?:-\\d{3})?|\\d{13})(?!\\d)",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": true
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Mã số thuế của doanh nghiệp thường công khai; chỉ có nghĩa nhạy cảm với mã số thuế cá nhân.",
+        "Không kiểm chữ số kiểm tra."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "national_id.passport_labeled",
+      "rule_version": 1,
+      "name": "Số hộ chiếu có nhãn",
+      "description": "Nhãn 'hộ chiếu'/'passport' + số hộ chiếu (1 chữ cái hoa + 7 hoặc 8 chữ số).",
+      "category_id": "national_id",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?:hộ\\s+chiếu|passport)[^\\d\\n]{0,25}(?<![A-Za-z0-9])(?P<value>(?-i:[A-Z])[0-9]{7,8})(?!\\d)",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": true
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Số hộ chiếu mẫu trong biểu mẫu hướng dẫn.",
+        "Chữ cái đầu phải viết hoa thực tế nhưng Rule không phân biệt hoa thường ở nhãn."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

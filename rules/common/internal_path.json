@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "common_internal_path",
+  "name": "Common rules: internal path",
+  "description": "Bộ Common Rule P21 (đợt 2) cho Category internal_path.",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "internal_path.fs_windows_drive",
+      "rule_version": 1,
+      "name": "Filesystem path Windows có ký tự ổ đĩa",
+      "description": "Đường dẫn dạng C:\\thư-mục\\tệp trong nội dung.",
+      "category_id": "internal_path",
+      "evidence_type": "filesystem_path",
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?<![A-Za-z0-9])[A-Za-z]:\\\\(?:[^\\\\/:*?\"<>|\\r\\n\\t]{1,64}\\\\){0,8}[^\\\\/:*?\"<>|\\r\\n\\t]{1,64}",
+        "case_sensitive": true
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Ví dụ minh họa trong tài liệu hướng dẫn cài đặt (C:\\Program Files\\...) là bình thường.",
+        "Do thư mục có thể chứa dấu cách, phần khớp có thể kéo dài sang chữ thường ngay sau đường dẫn (tối đa 64 ký tự mỗi đoạn)."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "internal_path.fs_windows_unc",
+      "rule_version": 1,
+      "name": "Filesystem path Windows dạng UNC",
+      "description": "Đường dẫn mạng dạng \\\\máy-chủ\\chia-sẻ\\thư-mục trong nội dung.",
+      "category_id": "internal_path",
+      "evidence_type": "filesystem_path",
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?<![A-Za-z0-9\\\\])\\\\\\\\[A-Za-z0-9][A-Za-z0-9._\\-]{0,62}\\\\[A-Za-z0-9$][^\\\\/:*?\"<>|\\r\\n\\t ]{0,64}(?:\\\\[^\\\\/:*?\"<>|\\r\\n\\t ]{1,64}){0,8}",
+        "case_sensitive": true
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Chuỗi có hai dấu gạch chéo ngược do thoát ký tự trong mã nguồn hoặc JSON có thể khớp nhầm.",
+        "Đường dẫn chia sẻ mẫu trong tài liệu hướng dẫn quản trị là bình thường."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "internal_path.fs_unix_system_dirs",
+      "rule_version": 1,
+      "name": "Filesystem path Unix trong thư mục hệ thống",
+      "description": "Đường dẫn bắt đầu bằng /home, /root, /srv, /opt, /etc, /var/www, /var/log, /var/lib, /usr/local... trong nội dung.",
+      "category_id": "internal_path",
+      "evidence_type": "filesystem_path",
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?<![A-Za-z0-9_.~:/\\\\\\-])/(?:home|root|srv|opt|etc|mnt|var/(?:www|log|lib|backups?)|usr/(?:local|share))/[A-Za-z0-9_.\\-@]{1,64}(?:/[A-Za-z0-9_.\\-@]{1,64}){0,10}",
+        "case_sensitive": true
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Một số website dùng URL tương đối như /home/about hoặc /opt/... cho trang thường; chuỗi đó khi đứng một mình giữa văn bản sẽ khớp.",
+        "Đường dẫn trong tài liệu hướng dẫn cấu hình Linux là bình thường."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "internal_path.url_admin_debug_route",
+      "rule_version": 2,
+      "name": "URL path của route quản trị hoặc gỡ lỗi",
+      "description": "Path của source URL hoặc final URL có một đoạn là admin, phpmyadmin, actuator, debug, console, quản trị... ở độ sâu tối đa 4; bỏ trang đăng nhập/SSO (tên tệp cuối chứa sso, login, dang-nhap...).",
+      "category_id": "internal_path",
+      "evidence_type": "url_path",
+      "origin": "common",
+      "scope": [
+        {
+          "target": "source_url",
+          "component": "path"
+        },
+        {
+          "target": "final_url",
+          "component": "path"
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "^(?!.*(?:sso|login|logon|signin|sign-in|dang-?nhap|oauth)[^/]*$)(?:/[^/]+){0,3}?/(?:admin|administrator|quan-tri|quantri|phpmyadmin|pma|adminer|manager|console|debug|actuator|server-status|server-info|wp-admin|backend|cpanel|webmail)(?:/|$)",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Nhiều website dùng /admin hoặc /manager cho mục tin tức hoặc trang đăng nhập công khai có chủ đích.",
+        "Path chỉ là candidate; không chứng minh endpoint tồn tại, truy cập được hoặc có lỗ hổng.",
+        "v2: khớp ở mọi độ sâu tối đa 4 đoạn (trước đây chỉ khớp đoạn đầu); loại URL có tên cuối là trang đăng nhập hoặc SSO vì trang đăng nhập công khai là bình thường."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "internal_path.url_internal_env_segment",
+      "rule_version": 1,
+      "name": "URL path có đoạn gợi ý môi trường nội bộ hoặc tạm",
+      "description": "Path của source URL hoặc final URL có đoạn internal, intranet, staging, uat, dev, test, backup, old, tmp...",
+      "category_id": "internal_path",
+      "evidence_type": "url_path",
+      "origin": "common",
+      "scope": [
+        {
+          "target": "source_url",
+          "component": "path"
+        },
+        {
+          "target": "final_url",
+          "component": "path"
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?:^|/)(?:internal|intranet|private|staging|stg|uat|dev|test|testing|backup|bak|old|tmp|temp)(?:/|$)",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "low",
+      "false_positive_notes": [
+        "Đoạn như /test/ hoặc /old/ thường là nội dung công khai hợp lệ (tin cũ, tài liệu thử).",
+        "Path chỉ là candidate; không chứng minh endpoint tồn tại hoặc dữ liệu đã bị lộ."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "private_key_file.known_key_name": {
+    "should_match": [
+      "id_rsa",
+      "id_ed25519",
+      "server.key",
+      "putty.ppk",
+      "cert.pfx"
+    ],
+    "should_not_match": [
+      "id_rsa.pub",
+      "key.html",
+      "monkey",
+      "server.pem"
+    ]
+  }
+}

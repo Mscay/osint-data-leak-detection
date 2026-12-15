@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "common_database_dump",
+  "name": "Common rules: database dump",
+  "description": "Bộ Common Rule P21 (đợt 1) cho Category database_dump.",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "database_dump.suffix",
+      "rule_version": 1,
+      "name": "Hậu tố bản xuất cơ sở dữ liệu",
+      "description": "Tên kết thúc .sql/.sqlite/.sqlite3/.dump/.mdb, có thể kèm .gz/.zip/.bz2/.xz/.7z.",
+      "category_id": "database_dump",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "source_url",
+          "component": "basename"
+        },
+        {
+          "target": "final_url",
+          "component": "basename"
+        },
+        {
+          "target": "local_file_name"
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "\\.(?:sql|sqlite3?|dump|mdb)(?:\\.(?:gz|zip|bz2|xz|7z))?$",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Tên file không chứng minh nội dung là dữ liệu thật."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

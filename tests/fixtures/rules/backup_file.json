@@ -1,0 +1,30 @@
+{
+  "backup_file.suffix": {
+    "should_match": [
+      "index.php.bak",
+      "config.old",
+      "a.ORIG",
+      "page.html~",
+      "site.backup"
+    ],
+    "should_not_match": [
+      "backup.html",
+      "bak",
+      "old.png",
+      "baked"
+    ]
+  },
+  "backup_file.name_keyword": {
+    "should_match": [
+      "backup.zip",
+      "site_backup_2024.tar",
+      "db-bak.sql",
+      "bak"
+    ],
+    "should_not_match": [
+      "backups.html",
+      "feedback.html",
+      "rebackup"
+    ]
+  }
+}

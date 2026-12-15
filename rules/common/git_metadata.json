@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "common_git_metadata",
+  "name": "Common rules: git metadata",
+  "description": "Bộ Common Rule P21 (đợt 1) cho Category git_metadata.",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "git_metadata.git_directory",
+      "rule_version": 1,
+      "name": "Thư mục metadata Git",
+      "description": "Đường dẫn URL có thành phần .git.",
+      "category_id": "git_metadata",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "source_url",
+          "component": "path"
+        },
+        {
+          "target": "final_url",
+          "component": "path"
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?:^|/)\\.git(?:/|$)",
+        "case_sensitive": true
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "high",
+      "false_positive_notes": [
+        "Đường dẫn chứa .gitignore hoặc .github không khớp (đã loại)."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

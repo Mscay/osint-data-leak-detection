@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "common_backup_file",
+  "name": "Common rules: backup file",
+  "description": "Bộ Common Rule P21 (đợt 1) cho Category backup_file.",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "backup_file.suffix",
+      "rule_version": 1,
+      "name": "Hậu tố bản sao lưu",
+      "description": "Tên kết thúc bằng .bak/.old/.orig/.save/.backup hoặc dấu ~.",
+      "category_id": "backup_file",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "source_url",
+          "component": "basename"
+        },
+        {
+          "target": "final_url",
+          "component": "basename"
+        },
+        {
+          "target": "local_file_name"
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?:\\.(?:bak|old|orig|save|backup)|~)$",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Tên file không chứng minh là bản sao lưu."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "backup_file.name_keyword",
+      "rule_version": 1,
+      "name": "Từ khóa backup trong tên",
+      "description": "Tên chứa backup/bak như một thành phần riêng.",
+      "category_id": "backup_file",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "source_url",
+          "component": "basename"
+        },
+        {
+          "target": "final_url",
+          "component": "basename"
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?:^|[._-])(?:backup|bak)(?:[._-]|$)",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "low",
+      "false_positive_notes": [
+        "Trang giới thiệu về sao lưu dữ liệu."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

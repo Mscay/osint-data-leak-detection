@@ -1,0 +1,17 @@
+{
+  "email_address.address_standard": {
+    "should_match": [
+      "Liên hệ: user@example.com",
+      "mailto:ho.ten@sub.example.org",
+      "A.B+tag@example.co.uk"
+    ],
+    "should_not_match": [
+      "logo@2x.png",
+      "icon@3x.svg",
+      "user@localhost",
+      "@example.com",
+      "user@.com",
+      "user@example"
+    ]
+  }
+}

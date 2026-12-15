@@ -1,0 +1,17 @@
+{
+  "database_dump.suffix": {
+    "should_match": [
+      "dump.sql",
+      "db.sqlite3",
+      "a.SQL.gz",
+      "site.mdb",
+      "x.dump.zip"
+    ],
+    "should_not_match": [
+      "sql.html",
+      "dump.txt",
+      "sqlite.png",
+      "a.sqlx"
+    ]
+  }
+}

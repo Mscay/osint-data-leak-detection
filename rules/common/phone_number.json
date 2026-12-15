@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "common_phone_number",
+  "name": "Common rules: phone number",
+  "description": "Bộ Common Rule P21 (đợt 1) cho Category phone_number.",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "phone_number.mobile_vn",
+      "rule_version": 4,
+      "name": "Số di động Việt Nam",
+      "description": "Số di động 10 số (03x/05x/07x/08x/09x), có thể có +84/0084 và dấu phân cách.",
+      "category_id": "phone_number",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?<!\\d)(?<!\\d\\.)(?:\\+84|0084|0)[\\s.\\-]?[35789](?:[\\s.\\-]?\\d){8}(?!\\d)",
+        "case_sensitive": true
+      },
+      "validators": [
+        {
+          "name": "not_near_keywords",
+          "params": {
+            "keywords": [
+              "vận đơn",
+              "mã đơn",
+              "tracking",
+              "mã số thuế",
+              "mst",
+              "tax id",
+              "tax code",
+              "số hóa đơn",
+              "mã giao dịch",
+              "order id",
+              "invoice no",
+              "biên nhận",
+              "số biên nhận",
+              "mã biên nhận",
+              "mã hồ sơ",
+              "số hồ sơ",
+              "mã tra cứu",
+              "mã số biên nhận",
+              "receipt no",
+              "receipt number"
+            ],
+            "side": "before",
+            "distance": 12
+          }
+        }
+      ],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Số hotline công khai của cơ quan là bình thường.",
+        "Chuỗi 10 số bắt đầu 03/05/07/08/09 không phải điện thoại (mã tham chiếu, số tài khoản).",
+        "v2: không khớp khi đứng ngay sau 'chữ số + dấu chấm' (đuôi địa chỉ IP/netmask).",
+        "v3: loại chuỗi đứng sau nhãn mã vận đơn/mã đơn/mã số thuế/số hóa đơn bằng validator not_near_keywords.",
+        "v4: thêm nhãn biên nhận, mã hồ sơ, mã tra cứu vào danh sách loại (số 10 chữ số giống số điện thoại)."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "phone_number.landline_vn",
+      "rule_version": 4,
+      "name": "Số cố định Việt Nam",
+      "description": "Số cố định 11 số bắt đầu 02 (mã vùng + thuê bao), có thể có +84/0084.",
+      "category_id": "phone_number",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?<!\\d)(?<!\\d\\.)\\(?(?:\\+84|0084|0)[\\s.\\-]?2(?:[\\s.\\-)]{0,2}\\d){9}(?!\\d)",
+        "case_sensitive": true
+      },
+      "validators": [
+        {
+          "name": "not_near_keywords",
+          "params": {
+            "keywords": [
+              "vận đơn",
+              "mã đơn",
+              "tracking",
+              "mã số thuế",
+              "mst",
+              "tax id",
+              "tax code",
+              "số hóa đơn",
+              "mã giao dịch",
+              "order id",
+              "invoice no",
+              "biên nhận",
+              "số biên nhận",
+              "mã biên nhận",
+              "mã hồ sơ",
+              "số hồ sơ",
+              "mã tra cứu",
+              "mã số biên nhận",
+              "receipt no",
+              "receipt number"
+            ],
+            "side": "before",
+            "distance": 12
+          }
+        }
+      ],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Số tổng đài công khai là bình thường.",
+        "Chuỗi 11 số bắt đầu 02.",
+        "v2: không khớp khi đứng ngay sau 'chữ số + dấu chấm' (đuôi địa chỉ IP/netmask).",
+        "v3: loại chuỗi đứng sau nhãn mã vận đơn/mã đơn/mã số thuế/số hóa đơn bằng validator not_near_keywords.",
+        "v4: thêm nhãn biên nhận, mã hồ sơ, mã tra cứu vào danh sách loại (số 10 chữ số giống số điện thoại)."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "common_private_key_file",
+  "name": "Common rules: private key file",
+  "description": "Bộ Common Rule P21 (đợt 1) cho Category private_key_file.",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "private_key_file.known_key_name",
+      "rule_version": 2,
+      "name": "Tên file khóa riêng",
+      "description": "Tên cuối URL là id_rsa/id_dsa/id_ecdsa/id_ed25519 (không .pub) hoặc đuôi .key/.ppk/.p12/.pfx.",
+      "category_id": "private_key_file",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "source_url",
+          "component": "basename"
+        },
+        {
+          "target": "final_url",
+          "component": "basename"
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "^(?:id_(?:rsa|dsa|ecdsa|ed25519)|.+\\.(?:ppk|p12|pfx)|(?:.{0,100}[_\\-.])?(?:private|priv|privkey|server|host|ssl|tls|prod|secret)(?:[_\\-.].{0,100})?\\.key)$",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Tên file không chứng minh là khóa riêng; .pem bị loại vì mơ hồ với chứng chỉ.",
+        "v2: .key chỉ khớp khi tên chứa private/priv/privkey/server/host/ssl/tls/prod/secret (tránh tệp Keynote .key); khóa .key tên khác không còn được báo."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

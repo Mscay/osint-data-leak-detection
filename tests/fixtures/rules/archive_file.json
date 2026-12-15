@@ -1,0 +1,38 @@
+{
+  "archive_file.suffix": {
+    "should_match": [
+      "backup.zip",
+      "site-2020.TAR",
+      "data.tar.gz",
+      "src.7z",
+      "file.rar",
+      "log.xz"
+    ],
+    "should_not_match": [
+      "bao-cao.pdf",
+      "archive",
+      "zip.html",
+      "tai-lieu.docx",
+      "image.gzip",
+      "zipfile"
+    ]
+  },
+  "archive_file.site_content_name": {
+    "should_match": [
+      "www.zip",
+      "public_html.tar.gz",
+      "website-2020.rar",
+      "src_ab12cd34ef.zip",
+      "Source.7z",
+      "full-site_v2.tgz"
+    ],
+    "should_not_match": [
+      "tai-lieu.zip",
+      "mysrc.zip",
+      "www.pdf",
+      "source.docx",
+      "wwwx.zip",
+      "src-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.zip"
+    ]
+  }
+}

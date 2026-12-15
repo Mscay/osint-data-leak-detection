@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "common_log_file",
+  "name": "Common rules: log file",
+  "description": "Bộ Common Rule P21 (đợt 1) cho Category log_file.",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "log_file.suffix",
+      "rule_version": 1,
+      "name": "Hậu tố file nhật ký",
+      "description": "Tên kết thúc .log/.har, có thể kèm số xoay vòng và .gz.",
+      "category_id": "log_file",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "source_url",
+          "component": "basename"
+        },
+        {
+          "target": "final_url",
+          "component": "basename"
+        },
+        {
+          "target": "local_file_name"
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "\\.(?:log|har)(?:\\.\\d+)?(?:\\.gz)?$",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Trang HTML tên log.html không phải nhật ký."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

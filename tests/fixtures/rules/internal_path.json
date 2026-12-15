@@ -1,0 +1,91 @@
+{
+  "internal_path.fs_windows_drive": {
+    "should_match": [
+      "Tệp lưu tại C:\\Users\\demo\\Documents\\bao-cao.docx",
+      "Đường dẫn D:\\Projects\\sample-app\\src\\main.py",
+      "e:\\backup\\2020\\data.bak",
+      "Thư mục Z:\\share",
+      "Path=C:\\Program Files\\Sample App\\app.exe"
+    ],
+    "should_not_match": [
+      "Trang web https://example.com/path",
+      "Tỉ số 3:2 trong trận đấu",
+      "Giờ 10:30\\n xuống dòng",
+      "Địa chỉ ftp://host/C:/dir",
+      "Ổ đĩa C:\\",
+      "abcC:\\x"
+    ]
+  },
+  "internal_path.fs_windows_unc": {
+    "should_match": [
+      "Chia sẻ \\\\fileserver01\\public\\bao-cao",
+      "Mở \\\\10.0.0.5\\share$\\docs",
+      "\\\\SRV-DEMO\\Data\\2020\\tong-hop.xlsx",
+      "Truy cập \\\\nas.local\\backup"
+    ],
+    "should_not_match": [
+      "Đường dẫn C:\\Users\\demo",
+      "Chuỗi thoát \\\\\\\\server",
+      "Địa chỉ //server/share",
+      "Không có gì ở đây \\ \\",
+      "https://example.com/a\\b",
+      "x\\\\srv\\a"
+    ]
+  },
+  "internal_path.fs_unix_system_dirs": {
+    "should_match": [
+      "Tệp nằm ở /home/demo/.ssh/config",
+      "Thư mục /var/www/html/uploads",
+      "Xem /etc/nginx/nginx.conf",
+      "Nhật ký /var/log/apache2/error.log",
+      "cấu hình tại /opt/sample-app/conf/app.yml",
+      "/root/.bash_history"
+    ],
+    "should_not_match": [
+      "Truy cập https://example.com/var/www/html",
+      "Đường dẫn tương đối docs/etc/nginx.md",
+      "Trang chủ /index.html",
+      "Địa chỉ //home/demo",
+      "đường dẫn C:/home/demo",
+      "tệp ~/home/demo"
+    ]
+  },
+  "internal_path.url_admin_debug_route": {
+    "should_match": [
+      "/admin",
+      "/phpmyadmin/index.php",
+      "/actuator/health",
+      "/webmail",
+      "/tc13/admin/dashboard.html",
+      "/tin-tuc/admin"
+    ],
+    "should_not_match": [
+      "/administrators-list",
+      "/",
+      "/san-pham/chi-tiet",
+      "/adminer.php",
+      "/consoles",
+      "/admin/login",
+      "/Quan-Tri/dang-nhap",
+      "/Admin/SSORoute.aspx"
+    ]
+  },
+  "internal_path.url_internal_env_segment": {
+    "should_match": [
+      "/staging/index.html",
+      "/du-an/test/",
+      "/files/backup/db",
+      "/old",
+      "/dev/tai-lieu",
+      "/a/intranet/b"
+    ],
+    "should_not_match": [
+      "/tin-tuc/bao-cao",
+      "/contest/results",
+      "/testimony/page",
+      "/latest/news",
+      "/undev/x",
+      "/"
+    ]
+  }
+}

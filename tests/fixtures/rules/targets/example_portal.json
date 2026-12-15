@@ -1,0 +1,37 @@
+{
+  "domain_subdomain.example_portal_org_subdomain": {
+    "should_match": [
+      "Xem admin.example.org để quản trị",
+      "Máy chủ db01.corp.example.org",
+      "Truy cập WWW.EXAMPLE.ORG/trang",
+      "API: api.v2.example.org/data",
+      "mail.example.org và portal.example.org đều chạy",
+      "a.portal.example.org"
+    ],
+    "should_not_match": [
+      "Cổng portal.example.org là cổng mục tiêu",
+      "PORTAL.EXAMPLE.ORG/tin-tuc",
+      "example.org (tên miền gốc, không có miền con)",
+      "www.example.com và admin.example.net",
+      "admin.example.org.vn",
+      "adminXexampleXorg",
+      "tệp admin.example.org.txt"
+    ]
+  },
+  "email_address.example_portal_org_email": {
+    "should_match": [
+      "Liên hệ nguyen.van.a@example.org",
+      "helpdesk@mail.example.org",
+      "BAO.CAO@EXAMPLE.ORG",
+      "Gửi tới a+tag@portal.example.org"
+    ],
+    "should_not_match": [
+      "Email a@example.com",
+      "a@example.org.vn",
+      "a@notexample.org",
+      "Không có chữ a@ở đây",
+      "Địa chỉ example.org không có tên",
+      "b@xexample.org"
+    ]
+  }
+}

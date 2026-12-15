@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "common_configuration_file",
+  "name": "Common rules: configuration file",
+  "description": "Bộ Common Rule P21 (đợt 1) cho Category configuration_file.",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "configuration_file.known_config_name",
+      "rule_version": 1,
+      "name": "Tên file cấu hình phổ biến",
+      "description": "Tên cuối URL là .env*, web.config, wp-config.php, appsettings*.json, application*.properties/yml, database.yml, config.inc.php, .htpasswd.",
+      "category_id": "configuration_file",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "source_url",
+          "component": "basename"
+        },
+        {
+          "target": "final_url",
+          "component": "basename"
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "^(?:\\.env(?:\\..+)?|web\\.config|wp-config\\.php|config\\.inc\\.php|appsettings(?:\\.[^./]+)?\\.json|application(?:-[^./]+)?\\.(?:properties|ya?ml)|database\\.yml|\\.htpasswd)$",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Tên file không chứng minh nội dung là cấu hình thật hay chứa bí mật."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

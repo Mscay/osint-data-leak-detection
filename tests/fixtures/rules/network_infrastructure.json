@@ -1,0 +1,69 @@
+{
+  "network_infrastructure.cidr_subnet": {
+    "should_match": [
+      "Mạng nội bộ 10.0.0.0/8 dành riêng",
+      "Subnet 192.168.1.0/24",
+      "172.16.0.0/12 và 203.0.113.0/28",
+      "allow 198.51.100.0/24;"
+    ],
+    "should_not_match": [
+      "Phiên bản 1.2.3.4 phát hành",
+      "Tỉ lệ 10/20",
+      "IP 192.168.1.1",
+      "Địa chỉ 192.168.1.0/33",
+      "300.1.1.1/24",
+      "ngày 10.02.2020/5"
+    ]
+  },
+  "network_infrastructure.labeled_network_setting": {
+    "should_match": [
+      "gateway: 192.168.1.1",
+      "Subnet Mask = 255.255.255.0",
+      "DNS Server: 8.8.8.8",
+      "nameserver: 10.0.0.2",
+      "default route=10.1.1.1"
+    ],
+    "should_not_match": [
+      "gateway:",
+      "Gateway of India: 1 triệu",
+      "dns: không có",
+      "IP: 192.168.1.1",
+      "gateway: 999.1.1.1",
+      "mygateway: 192.168.1.1"
+    ]
+  },
+  "network_infrastructure.ip_port_endpoint": {
+    "should_match": [
+      "Dịch vụ tại 192.168.1.10:8080",
+      "http://10.0.0.5:3306/",
+      "Kết nối 203.0.113.7:443",
+      "redis 127.0.0.1:6379"
+    ],
+    "should_not_match": [
+      "Giờ 10.20.30.40",
+      "Địa chỉ 192.168.1.10",
+      "Cổng 192.168.1.10:99999",
+      "IP 1.2.3.4:0",
+      "tỉ số 1.2.3.4:5",
+      "300.1.1.1:80"
+    ]
+  },
+  "network_infrastructure.device_config_line": {
+    "should_match": [
+      "interface GigabitEthernet0/1\n ip address",
+      "ip route 10.0.0.0 255.0.0.0",
+      "access-list 101 permit ip any any",
+      "snmp-server community demo-string RO",
+      "  interface Vlan10",
+      "interface Loopback0"
+    ],
+    "should_not_match": [
+      "Cài đặt interface trong tài liệu",
+      "ip route là gì",
+      "access-list: danh sách",
+      "snmp-server nằm ở phòng máy",
+      "interface web",
+      "my interface Vlan10"
+    ]
+  }
+}

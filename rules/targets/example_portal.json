@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "target_example_portal",
+  "name": "Target rules: example portal (mẫu)",
+  "description": "Bộ Target Rule MẪU cho cổng giả định portal.example.org (tên miền dành riêng, không phải mục tiêu thật).",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "domain_subdomain.example_portal_org_subdomain",
+      "rule_version": 1,
+      "name": "Tên miền con của tổ chức mẫu (trừ chính cổng mục tiêu)",
+      "description": "Tên miền con của example.org xuất hiện trong nội dung, không tính portal.example.org.",
+      "category_id": "domain_subdomain",
+      "evidence_type": null,
+      "origin": "target_specific",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?<![a-z0-9.\\-])(?!portal\\.example\\.org(?![a-z0-9\\-]|\\.[a-z0-9]))(?:[a-z0-9](?:[a-z0-9\\-]{0,61}[a-z0-9])?\\.){1,5}example\\.org(?![a-z0-9\\-]|\\.[a-z0-9])",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [
+          {
+            "host": "portal.example.org"
+          }
+        ],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Rule chỉ cho biết tên miền thuộc tổ chức mẫu; không biết máy chủ có nội bộ hay công khai.",
+        "Tên miền con công khai có chủ đích như www.example.org là bình thường."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "email_address.example_portal_org_email",
+      "rule_version": 1,
+      "name": "Email thuộc tên miền của tổ chức mẫu",
+      "description": "Địa chỉ email có tên miền example.org hoặc tên miền con của nó.",
+      "category_id": "email_address",
+      "evidence_type": null,
+      "origin": "target_specific",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        },
+        {
+          "target": "metadata",
+          "fields": [
+            "document.pdf.author",
+            "document.pdf.creator",
+            "document.docx.core_properties.author",
+            "document.docx.core_properties.last_modified_by",
+            "document.xlsx.creator",
+            "document.xlsx.last_modified_by"
+          ]
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?<![a-z0-9._%+\\-])[a-z0-9._%+\\-]{1,64}@(?:[a-z0-9](?:[a-z0-9\\-]{0,61}[a-z0-9])?\\.){0,5}example\\.org(?![a-z0-9\\-]|\\.[a-z0-9])",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [
+          {
+            "host": "portal.example.org"
+          }
+        ],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Email liên hệ công khai của tổ chức là bình thường.",
+        "Rule này bổ sung nhãn thuộc tổ chức; Rule email dùng chung vẫn khớp cùng chuỗi."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

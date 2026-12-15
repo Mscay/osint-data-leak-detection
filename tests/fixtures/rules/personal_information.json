@@ -1,0 +1,57 @@
+{
+  "personal_information.labeled_field": {
+    "should_match": [
+      "Họ và tên: Nguyễn Văn A",
+      "Ngày sinh: 01/01/1990",
+      "Nơi thường trú: Hà Nội",
+      "Quê quán： Nam Định",
+      "HỌ TÊN: Trần B"
+    ],
+    "should_not_match": [
+      "Họ và tên: ........",
+      "Ngày sinh: ____",
+      "Họ và tên:",
+      "Họ tên người nộp"
+    ]
+  },
+  "personal_information.document_author_metadata": {
+    "should_match": [
+      "nguyen.van.a",
+      "Admin",
+      "Nguyen Thi B"
+    ],
+    "should_not_match": [
+      "",
+      " ",
+      "\t"
+    ]
+  },
+  "personal_information.bank_account_labeled": {
+    "should_match": [
+      "Số tài khoản: 0123456789012",
+      "STK 0123456789",
+      "Account number: 12345678901",
+      "Tài khoản ngân hàng: 1234567890123456"
+    ],
+    "should_not_match": [
+      "Số tài khoản: 1234567",
+      "STK: ABCDEFGH",
+      "Tài khoản: 0123456789012",
+      "Số tài khoản: 12345678901234567"
+    ]
+  },
+  "personal_information.payment_card_number": {
+    "should_match": [
+      "4111 1111 1111 1111",
+      "4111-1111-1111-1111",
+      "5500000000000004",
+      "Số thẻ: 4111111111111111 hết hạn"
+    ],
+    "should_not_match": [
+      "411111111111",
+      "41111111111111111111",
+      "192.168.100.200.1",
+      "4111-1111-1111-1111-1111-1"
+    ]
+  }
+}

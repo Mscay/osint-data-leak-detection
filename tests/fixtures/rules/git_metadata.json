@@ -1,0 +1,15 @@
+{
+  "git_metadata.git_directory": {
+    "should_match": [
+      "/.git/config",
+      "/site/.git/HEAD",
+      "/.git"
+    ],
+    "should_not_match": [
+      "/.gitignore",
+      "/.github/x",
+      "/legit/a",
+      "/a.git/x"
+    ]
+  }
+}

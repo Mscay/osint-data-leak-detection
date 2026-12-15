@@ -1,0 +1,215 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "common_personal_information",
+  "name": "Common rules: personal information",
+  "description": "Bộ Common Rule P21 (đợt 1) cho Category personal_information.",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "personal_information.labeled_field",
+      "rule_version": 3,
+      "name": "Trường thông tin cá nhân kèm nhãn",
+      "description": "Nhãn Họ tên/Ngày sinh/Nơi thường trú/Quê quán kèm giá trị.",
+      "category_id": "personal_information",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?:họ\\s+(?:và\\s+)?tên(?:[ \\t]+[^\\W\\d_]+){0,3}|ngày\\s+(?:tháng\\s+năm\\s+)?sinh|nơi\\s+(?:thường\\s+trú|cư\\s+trú)|địa\\s+chỉ\\s+thường\\s+trú|quê\\s+quán)\\s*[:：]\\s*(?P<value>[^\\W_](?:(?!\\s+(?:họ\\s+(?:và\\s+)?tên|ngày\\s+(?:tháng\\s+năm\\s+)?sinh|nơi\\s+(?:thường\\s+trú|cư\\s+trú)|địa\\s+chỉ\\s+thường\\s+trú|quê\\s+quán)\\s*[:：])[^\\n\\r]){0,99})(?<=\\S)",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": true
+      },
+      "confidence_hint": "low",
+      "false_positive_notes": [
+        "Biểu mẫu để trống bị loại (giá trị phải bắt đầu bằng chữ/số).",
+        "Tên lãnh đạo, tác giả bài viết trong tin tức công khai.",
+        "v2: bằng chứng là giá trị đầy đủ (tối đa 100 ký tự, dừng ở cuối dòng hoặc nhãn kế tiếp) thay vì nhãn + 1 ký tự.",
+        "v3: 'họ tên' cho phép tối đa 3 từ bổ nghĩa ('Họ tên người nộp'); nhãn kế tiếp dùng để dừng giá trị vẫn là dạng không bổ nghĩa."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "personal_information.document_author_metadata",
+      "rule_version": 3,
+      "name": "Tác giả trong metadata tài liệu",
+      "description": "Trường tác giả/người sửa cuối trong metadata PDF/DOCX/XLSX có giá trị.",
+      "category_id": "personal_information",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "metadata",
+          "fields": [
+            "document.pdf.author",
+            "document.docx.core_properties.author",
+            "document.docx.core_properties.last_modified_by",
+            "document.xlsx.creator",
+            "document.xlsx.last_modified_by"
+          ]
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "\\S(?:.*\\S)?",
+        "case_sensitive": true
+      },
+      "validators": [
+        {
+          "name": "not_software_name",
+          "params": {}
+        }
+      ],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "low",
+      "false_positive_notes": [
+        "Gần như mọi tài liệu đều có tác giả: tín hiệu rất yếu, dùng để thống kê/FOCA-style, không phải lộ lọt.",
+        "v3: bỏ document.pdf.creator (tên phần mềm tạo PDF, không phải người); loại tên phần mềm bằng validator not_software_name."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "personal_information.bank_account_labeled",
+      "rule_version": 1,
+      "name": "Số tài khoản ngân hàng kèm nhãn",
+      "description": "Chuỗi 8-16 chữ số đứng sau nhãn 'số tài khoản'/'STK'/'tài khoản ngân hàng'/'account number'.",
+      "category_id": "personal_information",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?<!\\w)(?:số[ \\t]+tài[ \\t]+khoản|so[ \\t]+tai[ \\t]+khoan|tài[ \\t]+khoản[ \\t]+ngân[ \\t]+hàng|STK|(?:bank[ \\t]+)?account[ \\t]+(?:no|number)|a/c[ \\t]+no)(?!\\w)[^\\d\\n]{0,20}(?P<value>\\d{8,16})(?!\\d)",
+        "case_sensitive": false
+      },
+      "validators": [],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": true
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Số tài khoản của tổ chức in công khai để nhận tiền (quyên góp, thanh toán).",
+        "Không kiểm ngân hàng phát hành."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    },
+    {
+      "schema_version": "1.0",
+      "rule_id": "personal_information.payment_card_number",
+      "rule_version": 1,
+      "name": "Số thẻ thanh toán",
+      "description": "13-19 chữ số (cho phép dấu cách hoặc gạch ngang) có tổng kiểm Luhn đúng và có từ khóa về thẻ ngay trước.",
+      "category_id": "personal_information",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?<![\\d.\\-])\\d(?:[ \\-]?\\d){12,18}(?![\\d\\-])",
+        "case_sensitive": true
+      },
+      "validators": [
+        {
+          "name": "luhn_valid",
+          "params": {}
+        },
+        {
+          "name": "near_keywords",
+          "params": {
+            "keywords": [
+              "số thẻ",
+              "thẻ tín dụng",
+              "thẻ ghi nợ",
+              "thẻ ngân hàng",
+              "thẻ atm",
+              "thẻ visa",
+              "card number",
+              "card no",
+              "credit card",
+              "debit card",
+              "visa",
+              "mastercard",
+              "master card",
+              "cc number"
+            ],
+            "side": "before",
+            "distance": 20
+          }
+        }
+      ],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": true
+      },
+      "confidence_hint": "medium",
+      "false_positive_notes": [
+        "Số thẻ thử nghiệm của nhà cung cấp (4111 1111 1111 1111).",
+        "Cần cả Luhn đúng và từ khóa về thẻ ngay trước; số thẻ không có từ khóa sẽ không bị báo."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

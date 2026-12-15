@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "common_email_address",
+  "name": "Common rules: email address",
+  "description": "Bộ Common Rule P21 (đợt 1) cho Category email_address.",
+  "rules": [
+    {
+      "schema_version": "1.0",
+      "rule_id": "email_address.address_standard",
+      "rule_version": 2,
+      "name": "Địa chỉ email",
+      "description": "Chuỗi có dạng địa chỉ email.",
+      "category_id": "email_address",
+      "evidence_type": null,
+      "origin": "common",
+      "scope": [
+        {
+          "target": "content",
+          "unit_kinds": [
+            "text",
+            "table",
+            "structured_data"
+          ],
+          "data_fields": [],
+          "component": null
+        },
+        {
+          "target": "metadata",
+          "fields": [
+            "document.pdf.author",
+            "document.docx.core_properties.author",
+            "document.docx.core_properties.last_modified_by",
+            "document.xlsx.creator",
+            "document.xlsx.last_modified_by"
+          ]
+        }
+      ],
+      "matcher": {
+        "type": "regex",
+        "value": "(?<![a-z0-9._%+\\-])[a-z0-9._%+\\-]{1,64}@(?:[a-z0-9\\-]{1,63}\\.){1,8}(?!(?:png|jpe?g|gif|svg|webp|css|js)\\b)[a-z]{2,24}\\b",
+        "case_sensitive": false
+      },
+      "validators": [
+        {
+          "name": "not_reserved_email_domain",
+          "params": {}
+        }
+      ],
+      "applicability": {
+        "targets": [],
+        "file_types": []
+      },
+      "evidence": {
+        "sensitive_value": false
+      },
+      "confidence_hint": "high",
+      "false_positive_notes": [
+        "Email chức danh/liên hệ công khai của cơ quan là bình thường.",
+        "Tên file ảnh dạng logo@2x.png đã bị loại bằng danh sách đuôi.",
+        "v2: loại email miền dành riêng cho ví dụ (example.com/.org/.net, .test...) bằng not_reserved_email_domain; bỏ document.pdf.creator khỏi metadata."
+      ],
+      "enabled": true,
+      "status": "active",
+      "metadata": {}
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "fixture": "osint_test_site/site/documents/Vietnamese_OCR_Test.pdf",
+  "language_hints": ["vie", "eng"],
+  "pages": [
+    {
+      "page": 1,
+      "text_layer": "TC11 - Trang 1: Text layer\nHọ và tên: Nguyễn Thị Minh Anh\nSố điện thoại: 0987654321\nEmail: minhanh@example.vn\nĐịa chỉ: 12 phố Trần Hưng Đạo, Hà Nội\nMã kiểm thử: TC11-TEXT-001\n",
+      "image_text": "",
+      "expected_text": "TC11 - Trang 1: Text layer\nHọ và tên: Nguyễn Thị Minh Anh\nSố điện thoại: 0987654321\nEmail: minhanh@example.vn\nĐịa chỉ: 12 phố Trần Hưng Đạo, Hà Nội\nMã kiểm thử: TC11-TEXT-001\n"
+    },
+    {
+      "page": 2,
+      "text_layer": "",
+      "image_text": "TC11 - Trang 2: Bản scan\nHọ và tên: Nguyễn Thị Minh Anh\nSố điện thoại: 0987654321\nEmail: minhanh@example.vn\nĐịa chỉ: 12 phố Trần Hưng Đạo, Hà Nội\nMã kiểm thử: TC11-SCAN-002",
+      "expected_text": "TC11 - Trang 2: Bản scan\nHọ và tên: Nguyễn Thị Minh Anh\nSố điện thoại: 0987654321\nEmail: minhanh@example.vn\nĐịa chỉ: 12 phố Trần Hưng Đạo, Hà Nội\nMã kiểm thử: TC11-SCAN-002"
+    },
+    {
+      "page": 3,
+      "text_layer": "TC11 - Trang 3: Kết hợp\nHọ và tên: Nguyễn Thị Minh Anh\nEmail: minhanh@example.vn\nMã kiểm thử: TC11-MIXED-003\n",
+      "image_text": "Thông tin trên ảnh scan:\nSố điện thoại: 0987654321\nĐịa chỉ: 12 phố Trần Hưng Đạo, Hà Nội",
+      "expected_text": "TC11 - Trang 3: Kết hợp\nHọ và tên: Nguyễn Thị Minh Anh\nEmail: minhanh@example.vn\nMã kiểm thử: TC11-MIXED-003\nThông tin trên ảnh scan:\nSố điện thoại: 0987654321\nĐịa chỉ: 12 phố Trần Hưng Đạo, Hà Nội"
+    }
+  ]
+}

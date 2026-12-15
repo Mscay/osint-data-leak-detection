@@ -1,0 +1,36 @@
+{
+  "domain_subdomain.fqdn_vn_public_sector": {
+    "should_match": [
+      "Truy cập www.example.gov.vn để biết thêm",
+      "Liên hệ qua sotttt.hanoi.edu.vn hoặc điện thoại",
+      "Cổng dich-vu.chinhphu-demo.gov.vn/trang-chu",
+      "Email a@portal.sample.gov.vn",
+      "HTTPS://WWW.TEST-SITE.GOV.VN/"
+    ],
+    "should_not_match": [
+      "Trang gov.vn là tên miền cấp hai",
+      "Tên miền example.com.vn không thuộc nhóm",
+      "Truy cập www.example.org",
+      "tệp nhật-ký.edu.vn.txt",
+      "mygov.vnexpress",
+      "Địa chỉ 192.0.2.1"
+    ]
+  },
+  "domain_subdomain.service_labeled_subdomain": {
+    "should_match": [
+      "Xem staging.example.vn để thử",
+      "Đăng nhập tại vpn.corp-demo.example.com",
+      "dev.api.example.org là máy chủ phát triển",
+      "Jenkins chạy ở jenkins.build.example.net",
+      "SSO: sso.portal.example.vn"
+    ],
+    "should_not_match": [
+      "Tệp test.config.json nằm trong thư mục gốc",
+      "Trang www.example.vn công khai",
+      "Địa chỉ mail.example.com",
+      "mydev.example.vn",
+      "dev.json",
+      "xtest.example.com"
+    ]
+  }
+}
